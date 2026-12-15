@@ -35,7 +35,6 @@ const modelValue = defineModel({
 const emit = defineEmits(['change'])
 const changeEvent = (value) => {
   modelValue.value = value
-  emit('update:modelValue', value)
   emit('change', value)
 }
 

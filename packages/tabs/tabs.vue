@@ -54,14 +54,15 @@ const handleItemClick = (panel) => {
 }
 const addPanelItem = (panel) => {
   const tempPanels = []
-  slots.default().forEach((child) => {
-    if (child.type.name === 'ZTabPanel') {
-      if (child.props.name === panel.name) {
-        tempPanels.push(panel)
-      } else {
-        const pane = panels.value.find((item) => item.name === child.props.name)
-        pane && tempPanels.push(pane)
-      }
+  const children = slots.default ? slots.default() : []
+  const list = children || []
+  list.forEach((child) => {
+    if (child?.type?.name !== 'ZTabPanel') return
+    if (child.props?.name === panel.name) {
+      tempPanels.push(panel)
+    } else {
+      const pane = panels.value.find((item) => item.name === child.props?.name)
+      pane && tempPanels.push(pane)
     }
   })
   panels.value = tempPanels

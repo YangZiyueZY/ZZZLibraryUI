@@ -22,14 +22,14 @@
       .z-form-item {
         &__label::before {
           content: '*';
-          color: #f56c6c;
+          color: var(--z-form-required-color, #f56c6c);
           margin-right: 4px;
         }
       }
     }
     &__label {
       font-size: 14px;
-      color: #8e8e8e;
+      color: var(--z-form-label-color, #8e8e8e);
       padding-right: 1.5em;
       text-align: right;
       line-height: 40px;

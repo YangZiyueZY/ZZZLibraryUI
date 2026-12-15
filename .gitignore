@@ -3,3 +3,5 @@ build
 dist
 docs
 node_modules
+# pnpm pack 产物（发给 Blog 的 tarball 在 Blog/vendor/ 提交，本目录不跟踪）
+*.tgz

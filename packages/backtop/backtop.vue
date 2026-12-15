@@ -47,10 +47,25 @@ const handleTargetScroll = () => {
   }
 }
 
-watch(() => props.target, () => {
-  if (!props.target) return
+let currentTarget = null
+
+const removeScrollListener = () => {
+  if (currentTarget && typeof currentTarget.removeEventListener === 'function') {
+    currentTarget.removeEventListener('scroll', handleTargetScroll)
+  }
+  currentTarget = null
+}
+
+const addScrollListener = (target) => {
+  removeScrollListener()
+  if (!target || typeof target.addEventListener !== 'function') return
   handleTargetScroll()
-  props.target.addEventListener('scroll', handleTargetScroll)
+  currentTarget = target
+  currentTarget.addEventListener('scroll', handleTargetScroll)
+}
+
+watch(() => props.target, (target) => {
+  addScrollListener(target)
 })
 
 const handleBacktopClick = () => {
@@ -63,9 +78,7 @@ const handleBacktopClick = () => {
 }
 
 onUnmounted(() => {
-  if (props.target) {
-    props.target.removeEventListener('scroll', handleTargetScroll)
-  }
+  removeScrollListener()
 })
 </script>
 

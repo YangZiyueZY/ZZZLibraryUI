@@ -40,7 +40,7 @@ const isActive = computed(() => {
   )
 })
 const instance = getCurrentInstance()
-if (instance.parent.type.name === 'ZSubMenu') {
+if (instance?.parent?.type?.name === 'ZSubMenu') {
   subMenu = inject(subMenuContextKey)
 }
 

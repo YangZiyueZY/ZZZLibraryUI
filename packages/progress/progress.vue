@@ -2,6 +2,7 @@
   <div :class="['z-progress', {
     'z-progress--circle': type === 'circle',
     [`z-progress--${progressType}`]: progressType,
+    'z-progress--gradient': gradient,
     'is-bold': zenless.isBold
   }]">
     <div v-if="type === 'circle'" class="z-progress__circle" :style="circleStyle">
@@ -29,7 +30,8 @@ const props = defineProps({
   type: String,
   size: [Number, String],
   percent: Number,
-  color: String
+  color: String,
+  gradient: Boolean
 })
 
 const progressType = computed(() => {
@@ -47,20 +49,22 @@ const circleStyle = computed(() => {
     color: props.color
   })
   props.percent && Object.assign(style, {
-    backgroundImage: `conic-gradient(currentColor ${props.percent}%, #222 ${props.percent}%)`
+    backgroundImage: props.gradient
+      ? `conic-gradient(var(--z-gradient-yellow, #ffea00) 0%, var(--z-gradient-green, #91bc00) ${props.percent}%, #222 ${props.percent}%)`
+      : `conic-gradient(currentColor ${props.percent}%, #222 ${props.percent}%)`
   })
   return style
 })
 const contentStyle = computed(() => {
   const style = {}
-  props.color && !zenlessColors.includes(props.color) && Object.assign(style, {
+  props.color && !zenlessColors.includes(props.color) && !props.gradient && Object.assign(style, {
     background: props.color
   })
   return style
 })
 const trackStyle = computed(() => {
   const style = {}
-  props.color && !zenlessColors.includes(props.color) && Object.assign(style, {
+  props.color && !zenlessColors.includes(props.color) && !props.gradient && Object.assign(style, {
     background: props.color,
     backgroundImage: `linear-gradient(90deg, transparent, #fff), linear-gradient(90deg, transparent, ${props.color}), linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3))`
   })

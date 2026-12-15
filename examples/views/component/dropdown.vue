@@ -18,6 +18,24 @@
       </div>
       <source-code collapse :code="codes.general"></source-code>
     </div>
+    <div class="component-header">{{ $t('component.dropdown.selected') }}</div>
+    <div class="component-content" v-html="$t('component.dropdown.selected-desc')"></div>
+    <div class="component-preview">
+      <div class="component-preview-line">
+        <z-dropdown trigger="click">
+          <z-button hollow icon="arrow-bottom">
+            <span>{{ $t('component.dropdown.button') }}</span>
+          </z-button>
+          <template #dropdown>
+            <z-dropdown-item command="30" selected>{{ $t('component.dropdown.act-1') }}</z-dropdown-item>
+            <z-dropdown-item command="40">{{ $t('component.dropdown.act-2') }}</z-dropdown-item>
+            <z-dropdown-item command="50">{{ $t('component.dropdown.act-3') }}</z-dropdown-item>
+            <z-dropdown-item command="60" disabled>{{ $t('component.dropdown.act-4') }}</z-dropdown-item>
+          </template>
+        </z-dropdown>
+      </div>
+      <source-code collapse :code="codes.selected"></source-code>
+    </div>
     <div class="component-header">{{ $t('component.dropdown.click') }}</div>
     <div class="component-preview">
       <div class="component-preview-line">
@@ -142,6 +160,17 @@ const codes = computed(() => ({
     <z-dropdown-item command="60" disabled>${$t('component.dropdown.act-4')}</z-dropdown-item>
   </template>
 </z-dropdown>`,
+  selected: `<z-dropdown trigger="click">
+  <z-button hollow icon="arrow-bottom">
+    <span>${$t('component.dropdown.button')}</span>
+  </z-button>
+  <template #dropdown>
+    <z-dropdown-item command="30" selected>${$t('component.dropdown.act-1')}</z-dropdown-item>
+    <z-dropdown-item command="40">${$t('component.dropdown.act-2')}</z-dropdown-item>
+    <z-dropdown-item command="50">${$t('component.dropdown.act-3')}</z-dropdown-item>
+    <z-dropdown-item command="60" disabled>${$t('component.dropdown.act-4')}</z-dropdown-item>
+  </template>
+</z-dropdown>`,
   click: `<z-dropdown trigger="click">
   <z-button hollow icon="arrow-bottom">
     <span>${$t('component.dropdown.button')}</span>
@@ -260,6 +289,11 @@ const dropdownItemAttributes = computed(() => [{
 }, {
   prop: 'disabled',
   desc: $t('attribute.dropdown-item.disabled'),
+  type: 'boolean',
+  default: 'false'
+}, {
+  prop: 'selected',
+  desc: $t('attribute.dropdown-item.selected'),
   type: 'boolean',
   default: 'false'
 }])

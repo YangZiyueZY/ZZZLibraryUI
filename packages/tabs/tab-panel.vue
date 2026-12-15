@@ -41,8 +41,9 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  const index = tabs.panels.value.findIndex((item) => item.name === name)
-  tabs.panels.value.splice(index, 1)
+  if (!tabs) return
+  const index = tabs.panels.value.findIndex((item) => item.name === name.value)
+  if (index > -1) tabs.panels.value.splice(index, 1)
 })
 </script>
 

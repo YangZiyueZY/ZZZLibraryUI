@@ -14,7 +14,7 @@
 </template>
 
 <script setup>
-import { nextTick, ref, onBeforeUnmount, computed, provide } from 'vue'
+import { nextTick, ref, onMounted, onBeforeUnmount, computed, provide } from 'vue'
 import Bar from './bar.vue'
 import getScrollbarWidth from '@src/utils/scrollbar-width'
 import { addResizeListener, removeResizeListener } from '@src/utils/resize-event'
@@ -44,7 +44,7 @@ const moveX = ref(0)
 const moveY = ref(0)
 const sizeWidth = ref('')
 const sizeHeight = ref('')
-const scrollbarWidth = getScrollbarWidth()
+const scrollbarWidth = ref(0)
 const isOverflowY = ref(false)
 const isOverflowX = ref(false)
 const fixedAxis = computed(() => {
@@ -59,27 +59,31 @@ const fixedAxis = computed(() => {
       y: !!props.fixed.y
     })
   }
-  !axis.x && Object.assign(axis, { x: isOverflowX.value })
-  !axis.y && Object.assign(axis, { y: isOverflowY.value })
+  if (!axis.x) Object.assign(axis, { x: isOverflowX.value })
+  if (!axis.y) Object.assign(axis, { y: isOverflowY.value })
   return axis
 })
 
 const updateSizes = () => {
   if (props.hideScroll) return
   const wrap = wrapRef.value
-  if (!wrap) return
   const content = resizeRef.value
+  if (!wrap || !content) return
   isOverflowX.value = wrap.clientWidth < content.clientWidth
   isOverflowY.value = wrap.clientHeight < content.clientHeight
-  const widthPercentage = wrap.clientWidth * 100 / wrap.scrollWidth
-  const heightPercentage = wrap.clientHeight * 100 / wrap.scrollHeight
-  sizeWidth.value = widthPercentage < 100 ? `${widthPercentage}%` : '100%'
-  sizeHeight.value = heightPercentage < 100 ? `${heightPercentage}%` : '100%'
+  const widthPercentage = wrap.scrollWidth ? wrap.clientWidth * 100 / wrap.scrollWidth : 0
+  const heightPercentage = wrap.scrollHeight ? wrap.clientHeight * 100 / wrap.scrollHeight : 0
+  sizeWidth.value = widthPercentage < 100 && widthPercentage > 0 ? `${widthPercentage}%` : '100%'
+  sizeHeight.value = heightPercentage < 100 && heightPercentage > 0 ? `${heightPercentage}%` : '100%'
 }
-nextTick(() => {
-  props.resizable
-    ? addResizeListener(resizeRef.value, updateSizes)
-    : updateSizes()
+
+onMounted(() => {
+  scrollbarWidth.value = getScrollbarWidth()
+  nextTick(() => {
+    if (!wrapRef.value || !resizeRef.value) return
+    updateSizes()
+    if (props.resizable) addResizeListener(resizeRef.value, updateSizes)
+  })
 })
 onBeforeUnmount(() => {
   removeResizeListener(resizeRef.value, updateSizes)
@@ -88,6 +92,7 @@ onBeforeUnmount(() => {
 const handleScroll = () => {
   if (props.hideScroll) return
   const wrap = wrapRef.value
+  if (!wrap || !wrap.clientWidth || !wrap.clientHeight) return
   moveX.value = wrap.scrollLeft * 100 / wrap.clientWidth
   moveY.value = wrap.scrollTop * 100 / wrap.clientHeight
 }

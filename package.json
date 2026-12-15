@@ -1,21 +1,29 @@
 {
   "name": "zenless-ui",
-  "version": "1.0.7",
+  "version": "1.0.8-zzz.1",
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "types"
   ],
   "module": "./dist/index.js",
+  "types": "./types/index.d.ts",
   "exports": {
     ".": {
+      "types": "./types/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./theme-blog.css": "./dist/theme-blog.css",
     "./*": "./*"
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "build:site": "vite build --config vite.config.site.js"
+    "build": "vite build && node scripts/copy-theme.mjs",
+    "build:site": "vite build --config vite.config.site.js",
+    "test:ssr": "node scripts/ssr-smoke.mjs",
+    "test:types": "tsc --noEmit -p tsconfig.types.json",
+    "check:theme": "node scripts/theme-check.mjs",
+    "prepack": "pnpm build"
   },
   "repository": {
     "type": "git",
@@ -32,14 +40,15 @@
     "url": "https://github.com/ChrisChan13/zenless-ui/issues"
   },
   "style": "./dist/index.css",
+  "peerDependencies": {
+    "vue": ">=3.4"
+  },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.1.2",
     "sass": "^1.77.8",
+    "typescript": "5.9.3",
     "vite": "^5.4.0",
     "vue": "^3.4.35",
     "vue-router": "^4.4.3"
-  },
-  "dependencies": {
-    "throttle-debounce": "^5.0.2"
   }
 }

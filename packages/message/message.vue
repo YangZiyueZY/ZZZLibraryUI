@@ -1,7 +1,7 @@
 <template>
   <div :class="['z-message', {
-    [`z-message--${type}`]: type
-    // 'is-bold': zenless.isBold
+    [`z-message--${type}`]: type,
+    'is-bold': boldClass
   }]">
     <div class="z-message__content">
       <slot v-if="$slots.default"></slot>
@@ -11,21 +11,30 @@
 </template>
 
 <script setup>
-// import { useZenless } from 'zenless-ui/index'
+import { computed, inject } from 'vue'
+import { zenlessContextKey } from '../constants'
 import { messageTypes } from './constants'
 
 defineOptions({
   name: 'ZMessage'
 })
 
-// const zenless = useZenless()
-defineProps({
+const props = defineProps({
   message: [String, Object],
   type: {
     type: String,
     validator: (v) => messageTypes.includes(v)
+  },
+  isBold: {
+    type: Boolean,
+    default: undefined
   }
 })
+
+const zenless = inject(zenlessContextKey, null)
+const boldClass = computed(() => (
+  props.isBold !== undefined ? props.isBold : !!(zenless && zenless.isBold)
+))
 </script>
 
 <style scoped>

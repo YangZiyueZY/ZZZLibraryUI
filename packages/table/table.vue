@@ -5,31 +5,31 @@
   }]">
     <table class="z-table__body" cellspacing="0" cellpadding="0" border="0">
       <colgroup>
-        <col v-for="(item, col) of columns" :key="col" :width="item.props.width"></col>
+        <col v-for="(item, col) of getColumns()" :key="col" :width="item.props?.width"></col>
       </colgroup>
       <thead>
         <tr class="z-table__row z-table__header">
-          <th class="z-table__cell" v-for="(item, col) of columns" :key="col">
+          <th class="z-table__cell" v-for="(item, col) of getColumns()" :key="col">
             <cell
               :column="item.props"
               :render="item.children?.header"
-            >{{ item.props.label }}</cell>
+            >{{ item.props?.label }}</cell>
           </th>
         </tr>
       </thead>
       <tbody>
         <tr class="z-table__row" v-for="(row, index) of data" :key="index">
-          <td class="z-table__cell" v-for="(item, col) of columns" :key="col">
+          <td class="z-table__cell" v-for="(item, col) of getColumns()" :key="col">
             <cell
               :row="row"
               :column="item.props"
               :index="index"
               :render="item.children?.default"
-            >{{ row[item.props.prop] }}</cell>
+            >{{ row[item.props?.prop] }}</cell>
           </td>
         </tr>
         <tr v-if="!data || data.length === 0" class="z-table__row">
-          <td class="z-table__cell" :colspan="columns.length">
+          <td class="z-table__cell" :colspan="getColumns().length">
             <slot name="empty"></slot>
             <div v-if="!slots.empty" class="empty">{{ emptyText || defaultEmptyText }}</div>
           </td>
@@ -40,7 +40,7 @@
 </template>
 
 <script setup>
-import { ref, useSlots, computed, watchEffect } from 'vue'
+import { computed, onBeforeUpdate, useSlots } from 'vue'
 import { useZenless } from 'zenless-ui/index'
 import { zhCn } from 'zenless-ui/locale/index'
 import Cell from './cell'
@@ -59,11 +59,19 @@ const props = defineProps({
   emptyText: String
 })
 
-let columns = ref([])
 const slots = useSlots()
 const defaultEmptyText = computed(() => zenless?.locale?.data?.table?.empty || zhCn.data.table.empty)
-watchEffect(() => {
-  columns.value = slots.default().filter((v) => v.type.name === 'ZTableColumn')
+
+let cachedColumns = null
+const getColumns = () => {
+  if (!cachedColumns) {
+    const children = slots.default ? slots.default() : []
+    cachedColumns = (children || []).filter((vnode) => vnode && vnode.type && vnode.type.name === 'ZTableColumn')
+  }
+  return cachedColumns
+}
+onBeforeUpdate(() => {
+  cachedColumns = null
 })
 </script>
 

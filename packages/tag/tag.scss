@@ -3,47 +3,47 @@
   justify-content: center;
   align-items: center;
   border-radius: 5px;
-  color: $--color-black;
+  color: var(--z-color-black, #{$--color-black});
   border: 2px solid transparent;
   font-size: $--tag-font-size;
   padding: 0 $--tag-padding;
   height: $--tag-height;
   line-height: $--tag-height;
   &--default {
-    color: $--color-white;
-    background: $--tag-background;
-    border-color: $--tag-border-color;
+    color: var(--z-color-text, #{$--color-white});
+    background: var(--z-color-surface, #{$--tag-background});
+    border-color: var(--z-color-border-soft, #{$--tag-border-color});
   }
   &--primary {
-    color: $--color-white;
-    background: $--color-primary;
+    color: var(--z-color-white, #{$--color-white});
+    background: var(--z-color-primary, #{$--color-primary});
   }
   &--success {
-    background: $--color-success;
+    background: var(--z-color-success, #{$--color-success});
   }
   &--info {
-    background: $--color-info;
+    background: var(--z-color-info, #{$--color-info});
   }
   &--warning {
-    background: $--color-warning;
+    background: var(--z-color-warning, #{$--color-warning});
   }
   &--danger {
-    background: $--color-danger;
+    background: var(--z-color-danger, #{$--color-danger});
   }
   &--ether {
-    background: $--color-ether;
+    background: var(--z-color-ether, #{$--color-ether});
   }
   &--fire {
-    background: $--color-fire;
+    background: var(--z-color-fire, #{$--color-fire});
   }
   &--electric {
-    background: $--color-electric;
+    background: var(--z-color-electric, #{$--color-electric});
   }
   &--ice {
-    background: $--color-ice;
+    background: var(--z-color-ice, #{$--color-ice});
   }
   &--physical {
-    background: $--color-physical;
+    background: var(--z-color-physical, #{$--color-physical});
   }
   &--plain,
   &--hollow {
@@ -62,19 +62,19 @@
     }
   }
   &--plain {
-    color: $--color-black;
+    color: var(--z-color-black, #{$--color-black});
     &::before {
       background: $--button-plain-background;
     }
   }
   &--hollow {
-    color: $--color-white;
+    color: var(--z-color-text, #{$--color-white});
     &::before {
-      background: $--color-black;
+      background: var(--z-color-black, #{$--color-black});
     }
   }
   &--round {
-    border-radius: $--round-border-radius;
+    border-radius: var(--z-round-border-radius, #{$--round-border-radius});
   }
   &--extra {
     padding: 0 $--tag-extra-padding;

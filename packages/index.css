@@ -1,6 +1,8 @@
+@import 'zenless-ui/theme/tokens.css';
 @import 'zenless-ui/theme/reset.scss';
 @import 'zenless-ui/theme/icon.css';
 @import 'zenless-ui/theme/animation.scss';
+@import 'zenless-ui/theme/focus.css';
 
 .is-bold {
   font-weight: bold;

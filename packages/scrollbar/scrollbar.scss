@@ -19,7 +19,7 @@
     z-index: 1;
     right: $--scrollbar-margin;
     bottom: $--scrollbar-margin;
-    border-radius: $--round-border-radius;
+    border-radius: var(--z-round-border-radius, #{$--round-border-radius});
     background: $--scrollbar-background;
     border: $--scrollbar-border;
     color: $--scrollbar-color;

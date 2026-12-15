@@ -93,6 +93,17 @@
         </div>
       </div>
     </div>
+    <div class="component-header">{{ $t('component.icon.fallback') }}</div>
+    <div class="component-content" v-html="$t('component.icon.fallback-desc')"></div>
+    <div class="component-preview">
+      <div class="component-preview-line">
+        <div class="icon-wrap" v-for="name in fallbackIcons" :key="name">
+          <z-icon :name="name" :size="32"></z-icon>
+          <span>{{ name }}</span>
+        </div>
+      </div>
+      <source-code collapse :code="codes.fallback"></source-code>
+    </div>
   </div>
 </template>
 
@@ -100,11 +111,14 @@
 import { computed } from 'vue'
 import { $t } from '@/locale'
 
+const fallbackIcons = ['menu', 'grid', 'monitor', 'users', 'play', 'code', 'chevron']
 const codes = {
   general: `<i class="z-icon-success"></i>
 <z-icon name="error"></z-icon>
 <i class="z-icon-success" style="font-size: 40px; color: #00cc0d;"></i>
-<z-icon name="error" :size="40" color="#c01c00"></z-icon>`
+<z-icon name="error" :size="40" color="#c01c00"></z-icon>`,
+  fallback: `<z-icon name="menu"></z-icon>
+<z-icon name="grid" :size="20" color="#f1d801"></z-icon>`
 }
 const attributes = computed(() => [{
   prop: 'name',

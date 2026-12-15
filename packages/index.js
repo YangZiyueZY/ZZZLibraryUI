@@ -1,7 +1,7 @@
-import { inject, unref } from 'vue'
-import zenlessCtx from './context'
+import { inject } from 'vue'
+import { createZenlessContext } from './context'
 import { zenlessContextKey } from './constants'
-import '@src/utils/animate-sync'
+import { startAnimationSync } from '@src/utils/animate-sync'
 
 import * as locale from 'zenless-ui/locale/index'
 import ZScrollbar from 'zenless-ui/scrollbar/index'
@@ -89,20 +89,13 @@ const components = [
   ZPattern
 ]
 
-const install = (app, opts = { isBold: false }) => {
-  if ('isBold' in opts) {
-    zenlessCtx.value.isBold = !!opts.isBold
-  }
-  if ('isItalic' in opts) {
-    zenlessCtx.value.isItalic = !!opts.isItalic
-  }
-  if ('locale' in opts) {
-    zenlessCtx.value.locale = opts.locale
-  }
-  app.provide(zenlessContextKey, unref(zenlessCtx))
+const install = (app, opts = {}) => {
+  const context = createZenlessContext(opts)
+  app.provide(zenlessContextKey, context.value)
   components.forEach((component) => {
     component.install(app)
   })
+  startAnimationSync()
 }
 
 export const useZenless = () => inject(zenlessContextKey)
@@ -141,6 +134,7 @@ export { ZPagination }
 export { ZCard }
 export { ZModal }
 export { ZDrawer }
+export { ZMessage }
 export { useMessage }
 export { ZProgress }
 export { ZTable }

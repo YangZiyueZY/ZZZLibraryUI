@@ -24,7 +24,7 @@
 </template>
 
 <script setup>
-import { computed, ref, inject } from 'vue'
+import { computed, ref, inject, onBeforeUnmount } from 'vue'
 import { scrollbarContextKey, barContext } from './constants'
 
 defineOptions({
@@ -45,35 +45,44 @@ let cursorDown = false
 const barCtx = computed(() => {
   return barContext[props.horizontal ? 'horizontal' : 'vertical']
 })
+const scrollbar = inject(scrollbarContextKey, null)
 const barStyle = computed(() => {
   const style = {}
-  if (props.horizontal && scrollbar.fixedAxis.value.y) {
+  const fixedAxis = scrollbar && scrollbar.fixedAxis ? scrollbar.fixedAxis.value : null
+  if (!fixedAxis) return style
+  if (props.horizontal && fixedAxis.y) {
     Object.assign(style, {
       right: '25px'
     })
-  } else if (!props.horizontal && scrollbar.fixedAxis.value.x) {
+  } else if (!props.horizontal && fixedAxis.x) {
     Object.assign(style, {
       bottom: '25px'
     })
   }
   return style
 })
-
-const scrollbar = inject(scrollbarContextKey)
+const getWrap = () => (scrollbar && scrollbar.wrapRef ? scrollbar.wrapRef.value : null)
 const clickThumbHandler = (e) => {
   const barCtxValue = barCtx.value
+  const wrap = getWrap()
+  const bar = barRef.value
+  if (!wrap || !bar) return
   const offset = Math.abs(e.target.getBoundingClientRect()[barCtxValue.direction] - e[barCtxValue.client])
   const trackHalf = (trackRef.value[barCtxValue.offset] / 2);
-  const trackPosition = (offset - trackHalf) * 100 / barRef.value[barCtxValue.offset]
-  scrollbar.wrapRef.value[barCtxValue.scroll] = (trackPosition * scrollbar.wrapRef.value[barCtxValue.scrollSize] / 100)
+  const trackPosition = (offset - trackHalf) * 100 / bar[barCtxValue.offset]
+  wrap[barCtxValue.scroll] = (trackPosition * wrap[barCtxValue.scrollSize] / 100)
 }
 const clickTrackHandler = (e) => {
   if (e.ctrlKey || e.button === 2) return
   const barCtxValue = barCtx.value
+  const target = e.currentTarget
+  if (!target) return
   startDrag(e)
-  axisPoi[barCtxValue.axis] = (e.currentTarget[barCtxValue.offset] - (e[barCtxValue.client] - e.currentTarget.getBoundingClientRect()[barCtxValue.direction]))
+  axisPoi[barCtxValue.axis] = (target[barCtxValue.offset] - (e[barCtxValue.client] - target.getBoundingClientRect()[barCtxValue.direction]))
 }
 const startDrag = (e) => {
+  if (!e || typeof e.stopImmediatePropagation !== 'function') return
+  if (typeof document === 'undefined') return
   e.stopImmediatePropagation()
   cursorDown = true
   document.addEventListener('mousemove', mouseMoveDocumentHandler)
@@ -85,18 +94,30 @@ const mouseMoveDocumentHandler = (e) => {
   const barCtxValue = barCtx.value
   const prevPoi = axisPoi[barCtxValue.axis]
   if (!prevPoi) return
-  const offset = -(barRef.value.getBoundingClientRect()[barCtxValue.direction] - e[barCtxValue.client])
-  const trackClickPosition = trackRef.value[barCtxValue.offset] - prevPoi
-  const trackPosition = (offset - trackClickPosition) * 100 / barRef.value[barCtxValue.offset]
-  scrollbar.wrapRef.value[barCtxValue.scroll] = (trackPosition * scrollbar.wrapRef.value[barCtxValue.scrollSize] / 100)
+  const bar = barRef.value
+  const track = trackRef.value
+  const wrap = getWrap()
+  if (!bar || !track || !wrap) return
+  const offset = -(bar.getBoundingClientRect()[barCtxValue.direction] - e[barCtxValue.client])
+  const trackClickPosition = track[barCtxValue.offset] - prevPoi
+  const trackPosition = (offset - trackClickPosition) * 100 / bar[barCtxValue.offset]
+  wrap[barCtxValue.scroll] = (trackPosition * wrap[barCtxValue.scrollSize] / 100)
+}
+const removeDocumentListeners = () => {
+  if (typeof document === 'undefined') return
+  document.removeEventListener('mousemove', mouseMoveDocumentHandler)
+  document.removeEventListener('mouseup', mouseUpDocumentHandler)
+  document.onselectstart = null
 }
 const mouseUpDocumentHandler = () => {
   cursorDown = false
   axisPoi[barCtx.value.axis] = 0
-  document.removeEventListener('mousemove', mouseMoveDocumentHandler)
-  document.onselectstart = null
-  document.removeEventListener('mouseup', mouseUpDocumentHandler)
+  removeDocumentListeners()
 }
+onBeforeUnmount(() => {
+  cursorDown = false
+  removeDocumentListeners()
+})
 </script>
 
 <style scoped>

@@ -82,6 +82,8 @@ export default {
     install: 'Installation',
     import: 'Import Zenless',
     'import-desc': 'In main.js:',
+    theme: 'Theme',
+    'theme-desc': `The default styles match upstream zenless-ui 1.0.7. Import <code>theme-blog.css</code> to enable the ZZZBlog theme; both stylesheets declare tokens under <code>:root</code>, so the later one wins at equal specificity. Load order must be <code>dist/index.css</code> → <code>theme-blog.css</code> → site styles.`,
     config: 'Global Config',
     'config-desc': `When importing Zenless, you can define a global config object. For now this object has two properties:<code>isBold</code>and<code>isItalic</code>. The property<code>isBold</code>sets the default font-weight to bold for all components and the property<code>isItalic</code>sets the default font-style to italic for only part of all components:`,
     'config-part': `You can also define<code>isBold</code>and<code>isItalic</code>any time you like:`,
@@ -104,7 +106,9 @@ export default {
       'usage-desc': `Just assign the class name to<code>z-icon-iconName</code>, or use<code>z-icon</code>component.`,
       tips: 'Tips',
       'tips-desc': `Import your own icon-font lib, replace those icons' class name to<code>z-icon-iconName</code>format to extend Zenless' icon lib.`,
-      icons: 'Icons'
+      icons: 'Icons',
+      fallback: 'SVG Fallback Icons',
+      'fallback-desc': `These names are not in the icon font subset. <code>ZIcon</code> renders them with built-in SVG instead, supporting the same <code>name</code>, <code>size</code> and <code>color</code> props:`
     },
     button: {
       title: 'Button',
@@ -182,6 +186,8 @@ export default {
     dropdown: {
       title: 'Dropdown',
       usage: 'Usage',
+      selected: 'Selected Item',
+      'selected-desc': `Add <code>selected</code> to a <code>z-dropdown-item</code> to highlight the current item. The menu also supports <code>Esc</code> to close, arrow keys to move, and <code>Enter</code> to select.`,
       button: 'Dropdown List',
       'act-1': 'Lv.30',
       'act-2': 'Lv.40',
@@ -555,7 +561,8 @@ export default {
     },
     'dropdown-item': {
       command: 'a command to dispatched',
-      disabled: 'disabled menu-item'
+      disabled: 'disabled menu-item',
+      selected: 'whether the item is selected'
     },
     pagination: {
       'v-model': 'binding value, current page number',

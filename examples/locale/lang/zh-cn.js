@@ -82,6 +82,8 @@ export default {
     install: '安装',
     import: '引入 Zenless',
     'import-desc': '在 main.js 中写入以下内容：',
+    theme: '主题',
+    'theme-desc': `默认样式对应上游 zenless-ui 1.0.7 的视觉。引入 <code>theme-blog.css</code> 可启用 ZZZBlog 主题；两份样式都声明在 <code>:root</code> 下，同权重时后加载者生效，因此顺序必须是 <code>dist/index.css</code> → <code>theme-blog.css</code> → 站点样式。`,
     config: '全局配置',
     'config-desc': `在引入 Zenless 时，可以传入全局配置对象，目前支持<code>isBold</code>与<code>isItalic</code>字段。<code>isBold</code>用于设置组件是否使用粗体，<code>isItalic</code>设置组件是否使用斜体（仅部分组件适用斜体）。操作如下：`,
     'config-part': `<code>isBold</code>和<code>isItalic</code>同样支持在流程中修改，具体操作如下：`,
@@ -104,7 +106,9 @@ export default {
       'usage-desc': `直接通过设置类名为<code>z-icon-iconName</code>，或使用<code>z-icon</code>组件。例如：`,
       tips: 'Tips',
       'tips-desc': `你可以引入自己准备的图标字体，将图标字体类名替换<code>z-icon-</code>作为类名的前缀，从而达到拓展图标库图标的效果。`,
-      icons: '图标集合'
+      icons: '图标集合',
+      fallback: 'SVG 回退图标',
+      'fallback-desc': `字体子集不包含以下图标名，<code>ZIcon</code> 会自动改用内置 SVG 渲染，同样支持 <code>name</code>、<code>size</code> 与 <code>color</code>：`
     },
     button: {
       title: 'Button 按钮',
@@ -184,6 +188,8 @@ export default {
     dropdown: {
       title: 'Dropdown 下拉菜单',
       usage: '基础用法',
+      selected: '选中项',
+      'selected-desc': `给 <code>z-dropdown-item</code> 加上 <code>selected</code> 可高亮当前项；菜单也支持 <code>Esc</code> 关闭、方向键移动与 <code>Enter</code> 选择。`,
       button: '下拉菜单',
       'act-1': '等级 Lv.30',
       'act-2': '等级 Lv.40',
@@ -560,7 +566,8 @@ export default {
     },
     'dropdown-item': {
       command: '指令',
-      disabled: '是否禁用'
+      disabled: '是否禁用',
+      selected: '是否为选中项'
     },
     pagination: {
       'v-model': '当前页',

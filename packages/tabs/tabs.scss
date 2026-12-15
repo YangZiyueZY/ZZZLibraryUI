@@ -3,7 +3,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  color: $--color-white;
+  color: var(--z-color-text, #{$--color-white});
   &.at-top-left,
   &.at-bottom-left {
     justify-content: flex-start;
@@ -23,11 +23,11 @@
   }
   &__header {
     display: flex;
-    background: $--color-black;
-    @include button-border($--button-border-color);
+    background: var(--z-color-black, #{$--color-black});
+    @include button-border(var(--z-color-border, #{$--button-border-color}));
     @include chessboard-background;
-    border: 1px solid $--color-black;
-    border-radius: $--round-border-radius;
+    border: 1px solid var(--z-color-black, #{$--color-black});
+    border-radius: var(--z-round-border-radius, #{$--round-border-radius});
   }
   &__item {
     height: 40px;
@@ -57,19 +57,19 @@
       }
     }
     &:first-of-type:is(:last-of-type) {
-      border-radius: $--round-border-radius;
+      border-radius: var(--z-round-border-radius, #{$--round-border-radius});
       &.is-active::before {
         transform: none;
-        animation: z_ani_background $--animate-color-duration $--animate-color-bezier infinite alternate,
-                   z_ani_size $--animate-size-duration $--animate-size-bezier infinite alternate;
+        animation: z_ani_background var(--z-animate-color-duration, #{$--animate-color-duration}) var(--z-animate-color-bezier, #{$--animate-color-bezier}) infinite alternate,
+                   z_ani_size var(--z-animate-size-duration, #{$--animate-size-duration}) var(--z-animate-size-bezier, #{$--animate-size-bezier}) infinite alternate;
 
       }
     }
     &:active {
-      color: $--tabs-item-active-color;
+      color: var(--z-color-text-muted, #{$--tabs-item-active-color});
     }
     &.is-active {
-      color: $--color-black;
+      color: var(--z-color-black, #{$--color-black});
       &::before {
         content: '';
         position: absolute;
@@ -78,9 +78,9 @@
         top: -1px;
         bottom: -1px;
         border-radius: inherit;
-        transform: skew(-20deg);
-        animation: z_ani_background $--animate-color-duration $--animate-color-bezier infinite alternate,
-                   z_ani_skew_size $--animate-size-duration $--animate-size-bezier infinite alternate;
+        transform: skew(var(--z-skew-angle, -20deg));
+        animation: z_ani_background var(--z-animate-color-duration, #{$--animate-color-duration}) var(--z-animate-color-bezier, #{$--animate-color-bezier}) infinite alternate,
+                   z_ani_skew_size var(--z-animate-size-duration, #{$--animate-size-duration}) var(--z-animate-size-bezier, #{$--animate-size-bezier}) infinite alternate;
       }
     }
     &.is-disabled {

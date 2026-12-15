@@ -13,12 +13,12 @@
   line-height: 1;
   white-space: nowrap;
   text-align: center;
-  border: 1px solid $--color-black;
+  border: 1px solid var(--z-color-black, #{$--color-black});
   position: relative;
   min-width: 1em;
   min-height: 1em;
   box-sizing: content-box;
-  color: $--color-black;
+  color: var(--z-color-black, #{$--color-black});
   &::after {
     content: '';
     position: absolute;
@@ -28,7 +28,7 @@
     bottom: 0;
     border-radius: inherit;
     pointer-events: none;
-    @include button-border($--button-border-color);
+    @include button-border(var(--z-color-border, #{$--button-border-color}));
   }
   &:has(.z-button__icon) {
     padding-left: calc($--button-padding-x + $--button-icon-size + $--button-icon-margin);
@@ -44,15 +44,15 @@
     }
   }
   &--default {
-    color: $--color-white;
-    background: $--color-black;
+    color: var(--z-color-text, #{$--color-white});
+    background: var(--z-color-black, #{$--color-black});
     @include chessboard-background;
     &:not(.z-button--plain):not(.z-button--hollow):not(.z-button--circle):has(.z-button__icon) {
       &::before {
-        @include button-border($--button-border-color, false, false);
+        @include button-border(var(--z-color-border, #{$--button-border-color}), false, false);
       }
       &::after {
-        @include button-border($--button-border-color, false);
+        @include button-border(var(--z-color-border, #{$--button-border-color}), false);
       }
     }
     &.z-button--disabled {
@@ -67,78 +67,78 @@
     }
   }
   &--primary {
-    color: $--color-white;
-    background: $--color-primary;
+    color: var(--z-color-white, #{$--color-white});
+    background: var(--z-color-primary, #{$--color-primary});
     @include chessboard-background;
     &::after {
-      @include button-border($--color-primary);
+      @include button-border(var(--z-color-primary, #{$--color-primary}));
     }
   }
   &--success {
-    background: $--color-success;
+    background: var(--z-color-success, #{$--color-success});
     @include chessboard-background;
     &::after {
-      @include button-border($--color-success);
+      @include button-border(var(--z-color-success, #{$--color-success}));
     }
   }
   &--info {
-    background: $--color-info;
+    background: var(--z-color-info, #{$--color-info});
     @include chessboard-background;
     &::after {
-      @include button-border($--color-info);
+      @include button-border(var(--z-color-info, #{$--color-info}));
     }
   }
   &--warning {
-    background: $--color-warning;
+    background: var(--z-color-warning, #{$--color-warning});
     @include chessboard-background;
     &::after {
-      @include button-border($--color-warning);
+      @include button-border(var(--z-color-warning, #{$--color-warning}));
     }
   }
   &--danger {
-    background: $--color-danger;
+    background: var(--z-color-danger, #{$--color-danger});
     @include chessboard-background;
     &::after {
-      @include button-border($--color-danger);
+      @include button-border(var(--z-color-danger, #{$--color-danger}));
     }
   }
   &--ether {
-    background: $--color-ether;
+    background: var(--z-color-ether, #{$--color-ether});
     @include chessboard-background;
     &::after {
-      @include button-border($--color-ether);
+      @include button-border(var(--z-color-ether, #{$--color-ether}));
     }
   }
   &--fire {
-    background: $--color-fire;
+    background: var(--z-color-fire, #{$--color-fire});
     @include chessboard-background;
     &::after {
-      @include button-border($--color-fire);
+      @include button-border(var(--z-color-fire, #{$--color-fire}));
     }
   }
   &--electric {
-    background: $--color-electric;
+    background: var(--z-color-electric, #{$--color-electric});
     @include chessboard-background;
     &::after {
-      @include button-border($--color-electric);
+      @include button-border(var(--z-color-electric, #{$--color-electric}));
     }
   }
   &--ice {
-    background: $--color-ice;
+    background: var(--z-color-ice, #{$--color-ice});
     @include chessboard-background;
     &::after {
-      @include button-border($--color-ice);
+      @include button-border(var(--z-color-ice, #{$--color-ice}));
     }
   }
   &--physical {
-    background: $--color-physical;
+    background: var(--z-color-physical, #{$--color-physical});
     @include chessboard-background;
     &::after {
-      @include button-border($--color-physical);
+      @include button-border(var(--z-color-physical, #{$--color-physical}));
     }
   }
   &--highlight {
-    animation: z_ani_color $--animate-color-duration $--animate-color-bezier infinite alternate;
+    animation: z_ani_color var(--z-animate-color-duration, #{$--animate-color-duration}) var(--z-animate-color-bezier, #{$--animate-color-bezier}) infinite alternate;
     &.z-button--disabled {
       animation: none;
     }
@@ -146,7 +146,7 @@
   &--plain {
     &.z-button--default,
     &.z-button--primary {
-      color: $--color-black;
+      color: var(--z-color-black, #{$--color-black});
     }
     &::after {
       background: $--button-plain-background;
@@ -154,14 +154,14 @@
     }
   }
   &--hollow {
-    color: $--color-white;
+    color: var(--z-color-text, #{$--color-white});
     &::after {
-      background: $--color-black;
+      background: var(--z-color-black, #{$--color-black});
       @include chessboard-background;
     }
   }
   &--round {
-    border-radius: $--round-border-radius;
+    border-radius: var(--z-round-border-radius, #{$--round-border-radius});
   }
   &--circle {
     border-radius: 50%;
@@ -204,12 +204,12 @@
       @include button-border($--button-disabled-background, false);
     }
     &:not(.z-button--plain) {
-      background: $--color-black;
+      background: var(--z-color-black, #{$--color-black});
       @include chessboard-background;
     }
     &.z-button--plain {
       color: $--button-disabled-color;
-      background: $--color-black;
+      background: var(--z-color-black, #{$--color-black});
       &>[class*=z-icon-] {
         color: $--button-disabled-color;
       }
@@ -288,20 +288,20 @@
     z-index: 1;
     animation: z_ani_btn_inactive 10s linear infinite;
     @keyframes z_ani_btn_inactive {
-      from, to { color: $--color-black; }
+      from, to { color: var(--z-color-black, #{$--color-black}); }
     }
-    $button-active-animate: z_ani_background $--animate-color-duration $--animate-color-bezier infinite alternate,
-                            z_ani_size $--animate-size-duration $--animate-size-bezier infinite alternate;
+    $button-active-animate: z_ani_background var(--z-animate-color-duration, #{$--animate-color-duration}) var(--z-animate-color-bezier, #{$--animate-color-bezier}) infinite alternate,
+                            z_ani_size var(--z-animate-size-duration, #{$--animate-size-duration}) var(--z-animate-size-bezier, #{$--animate-size-bezier}) infinite alternate;
     &:has(.is-fadeout) {
-      animation: z_ani_btn_inactive_color $--animate-flash-duration $--animate-flash-bezier $--animate-flash-count alternate;
+      animation: z_ani_btn_inactive_color var(--z-animate-flash-duration, #{$--animate-flash-duration}) var(--z-animate-flash-bezier, #{$--animate-flash-bezier}) var(--z-animate-flash-count, #{$--animate-flash-count}) alternate;
       &>.z-button__content,
       &>.z-button__icon,
       &>.z-button__content :deep([class*=z-icon-]) {
-        animation: z_ani_btn_inactive_color $--animate-flash-duration $--animate-flash-bezier $--animate-flash-count alternate;
+        animation: z_ani_btn_inactive_color var(--z-animate-flash-duration, #{$--animate-flash-duration}) var(--z-animate-flash-bezier, #{$--animate-flash-bezier}) var(--z-animate-flash-count, #{$--animate-flash-count}) alternate;
       }
     }
     @keyframes z_ani_btn_inactive_color {
-      from { color: $--color-black; }
+      from { color: var(--z-color-black, #{$--color-black}); }
     }
     &__bg {
       z-index: 2;
@@ -314,7 +314,7 @@
       animation: $button-active-animate;
       &.is-fadeout {
         opacity: 1;
-        $button-active-animate: append($button-active-animate, z_ani_btn_inactive_bg $--animate-flash-duration $--animate-flash-bezier $--animate-flash-count alternate);
+        $button-active-animate: append($button-active-animate, z_ani_btn_inactive_bg var(--z-animate-flash-duration, #{$--animate-flash-duration}) var(--z-animate-flash-bezier, #{$--animate-flash-bezier}) var(--z-animate-flash-count, #{$--animate-flash-count}) alternate);
         animation: $button-active-animate;
         @keyframes z_ani_btn_inactive_bg {
           to { opacity: 0; }

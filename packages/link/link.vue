@@ -14,12 +14,14 @@
     :href="disabled ? null : href"
     @click="clickLinkHandler"
   >
+    <span v-if="icon" class="z-link__icon"><ZIcon :name="icon" /></span>
     <slot></slot>
   </a>
 </template>
 
 <script setup>
 import { useZenless } from 'zenless-ui/index'
+import ZIcon from 'zenless-ui/icon/index'
 
 defineOptions({
   name: 'ZLink'
@@ -40,9 +42,8 @@ const props = defineProps({
 
 const emit = defineEmits(['click'])
 const clickLinkHandler = (e) => {
-  if (!props.disabled && !props.href) {
-    emit('click', e)
-  }
+  if (props.disabled) return
+  emit('click', e)
 }
 </script>
 

@@ -20,6 +20,7 @@
     ]"
     :disabled="disabled || loading"
     :type="nativeType"
+    :aria-busy="loading || undefined"
     @mousedown="pressButtonHandle"
     @click="clickButtonHandler"
   >
@@ -31,7 +32,7 @@
 </template>
 
 <script setup>
-import { ref, computed, nextTick } from 'vue'
+import { ref, computed, nextTick, onBeforeUnmount } from 'vue'
 import { zenlessSizes, zenlessColors } from '../constants'
 import { useZenless } from 'zenless-ui/index'
 
@@ -89,6 +90,8 @@ const buttonIcon = computed(() => {
 
 const emit = defineEmits(['click'])
 
+let unmounted = false
+
 const clickButtonHandler = (e) => {
   emit('click', e)
 }
@@ -109,11 +112,22 @@ const mouseUpDocumentHandler = () => {
         (item) => item.animationName.startsWith('z_ani_btn_inactive_bg') && item.effect.target === buttonActiveRef.value
       ).finished
     } catch(err) {} finally {
-      isInactive.value = false
-      isActive.value = false
+      if (!unmounted) {
+        isInactive.value = false
+        isActive.value = false
+      }
     }
   })
 }
+
+onBeforeUnmount(() => {
+  unmounted = true
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('mouseup', mouseUpDocumentHandler)
+  }
+  isActive.value = false
+  isInactive.value = false
+})
 </script>
 
 <style scoped>

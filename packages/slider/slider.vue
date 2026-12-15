@@ -22,7 +22,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onBeforeUnmount } from 'vue'
 import Tooltip from '../tooltip'
 
 defineOptions({
@@ -85,21 +85,30 @@ const onDragging = (e) => {
   const clientX = e.touches?.item(0)?.clientX ?? e.clientX
   setPosition(clientX)
 }
-const onDragEnd = () => {
-  dragging.value = false
-  emit('change', modelValue.value)
+const removeDragListeners = () => {
+  if (typeof window === 'undefined') return
   window.removeEventListener('mousemove', onDragging)
   window.removeEventListener('mouseup', onDragEnd)
   window.removeEventListener('contextmenu', onDragEnd)
 }
+const onDragEnd = () => {
+  dragging.value = false
+  emit('change', modelValue.value)
+  removeDragListeners()
+}
 const onButtonDown = (e) => {
   if (props.disabled) return
+  if (typeof window === 'undefined') return
   dragging.value = true
   e.preventDefault()
   window.addEventListener('mousemove', onDragging)
   window.addEventListener('mouseup', onDragEnd)
   window.addEventListener('contextmenu', onDragEnd)
 }
+onBeforeUnmount(() => {
+  dragging.value = false
+  removeDragListeners()
+})
 </script>
 
 <style scoped>

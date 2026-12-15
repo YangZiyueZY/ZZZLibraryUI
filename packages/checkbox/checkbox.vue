@@ -1,6 +1,8 @@
 <template>
   <component :is="Radio" mode="checkbox">
-    <slot></slot>
+    <template v-if="$slots.default" #default>
+      <slot></slot>
+    </template>
   </component>
 </template>
 

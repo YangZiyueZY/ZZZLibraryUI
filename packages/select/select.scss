@@ -1,17 +1,17 @@
 .z-select {
   display: inline-block;
   width: 100%;
-  border-radius: $--round-border-radius;
+  border-radius: var(--z-round-border-radius, #{$--round-border-radius});
   position: relative;
   &.is-focused {
     outline: 2px solid transparent;
-    animation: z_ani_outline_color $--animate-color-duration $--animate-color-bezier infinite alternate,
-               z_ani_outline_size $--animate-size-duration $--animate-size-bezier infinite alternate;
+    animation: z_ani_outline_color var(--z-animate-color-duration, #{$--animate-color-duration}) var(--z-animate-color-bezier, #{$--animate-color-bezier}) infinite alternate,
+               z_ani_outline_size var(--z-animate-size-duration, #{$--animate-size-duration}) var(--z-animate-size-bezier, #{$--animate-size-bezier}) infinite alternate;
   }
   &.is-disabled {
     .z-select {
       &__arrow {
-        color: #808080;
+        color: var(--z-color-text-muted, #808080);
       }
     }
   }
@@ -19,7 +19,7 @@
     width: 100%;
   }
   &__input {
-    background: $--color-black;
+    background: var(--z-color-black, #{$--color-black});
     cursor: pointer;
     @include chessboard-background;
     :deep(>.z-input__inner) {
@@ -30,13 +30,13 @@
     max-height: 240px;
     border-radius: 20px;
     .selected {
-      color: $--color-black;
-      animation: z_ani_background $--animate-color-duration $--animate-color-bezier infinite alternate;
+      color: var(--z-color-black, #{$--color-black});
+      animation: z_ani_background var(--z-animate-color-duration, #{$--animate-color-duration}) var(--z-animate-color-bezier, #{$--animate-color-bezier}) infinite alternate;
     }
   }
   &__arrow {
     font-size: 38px;
-    color: $--color-white;
+    color: var(--z-color-text, #{$--color-white});
     width: 14px;
     height: 14px;
     display: flex;

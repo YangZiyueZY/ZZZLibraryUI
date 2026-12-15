@@ -1,0 +1,44 @@
+/* =========================================================
+ * ZZZLibraryUI 焦点环（全局，非 scoped）
+ *
+ * 为组件库内实际可聚焦的类名提供统一 :focus-visible 外观，取值来自
+ * tokens.css 的 --z-focus-ring-*（默认 2px / #008bff / 3px）；Blog 预设覆盖为
+ * #6bbd00 / 2px / 3px，与站点 tools.less、ent-games.less 的既有焦点环一致。
+ *
+ * 选择器权重：
+ *   :where(...)      -> 0       （组件类名不贡献权重）
+ *   :focus-visible   -> 0,1,0
+ *   :not(:disabled)  -> 0,1,0
+ *   合计 0,2,0 —— 与组件 scoped 基础样式中的 .z-button[data-v-*] { outline: none } 同权重，
+ *   靠本文件在构建产物末尾加载取胜；站点后置覆盖（如 .gf-play.z-button:focus-visible，0,3,0）
+ *   仍然更高，不会被本文件压过。不要改成 !important 或提高权重。
+ *
+ * 覆盖：
+ *   .z-button（含分页、返回顶部、弹窗/抽屉按钮）
+ *   .z-link
+ *   .z-dropdown-item（ZOption 也复用它）
+ *   .z-input__inner（ZInput / ZSelect 的原生输入框）
+ *   .z-textarea__inner（ZInput type="textarea" / ZTextarea）
+ *   .z-radio / .z-switch 的可见 label（原生 input 视觉隐藏，焦点环画在 label 上；
+ *     .z-checkbox 复用 .z-radio）
+ * 未覆盖（当前不可键盘聚焦，需后续单独加 tabindex/键盘交互）：
+ *   .z-tabs__item、.z-menu__item、.z-collapse-item__header、.z-slider__rail / __handle、
+ *   .z-tag 的关闭图标；ZRadio/ZCheckbox/ZSwitch 的隐藏 input 为 tabindex="-1"。
+ *   ZRadio/ZCheckbox/ZSwitch 隐藏 input 的焦点环仅在触发其 focus 时由 :has() 反映到 label。
+ * ========================================================= */
+:where(
+  .z-button,
+  .z-link,
+  .z-dropdown-item,
+  .z-input__inner,
+  .z-textarea__inner
+):focus-visible:not(:disabled) {
+  outline: var(--z-focus-ring-width, 2px) solid var(--z-focus-ring-color, #008bff);
+  outline-offset: var(--z-focus-ring-offset, 3px);
+}
+
+/* 单选 / 复选 / 开关：原生控件 opacity:0 且 tabindex=-1，焦点环画在可见的 label 上 */
+:where(.z-radio, .z-switch):has(.z-radio__original:focus-visible, .z-switch__input:focus-visible) {
+  outline: var(--z-focus-ring-width, 2px) solid var(--z-focus-ring-color, #008bff);
+  outline-offset: var(--z-focus-ring-offset, 3px);
+}

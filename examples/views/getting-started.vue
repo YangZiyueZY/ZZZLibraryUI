@@ -7,6 +7,9 @@
     <div class="component-header">{{ $t('getting-started.import') }}</div>
     <div class="component-content">{{ $t('getting-started.import-desc') }}</div>
     <source-code class="component-codeblock" :code="codes.import" lang="js"></source-code>
+    <div class="component-header">{{ $t('getting-started.theme') }}</div>
+    <div class="component-content" v-html="$t('getting-started.theme-desc')"></div>
+    <source-code class="component-codeblock" :code="codes.theme" lang="js"></source-code>
     <div class="component-header">{{ $t('getting-started.config') }}</div>
     <div class="component-content" v-html="$t('getting-started.config-desc')"></div>
     <source-code class="component-codeblock" :code="codes.globals" lang="js"></source-code>
@@ -35,6 +38,12 @@ const app = createApp(App)
 
 app.use(ZenlessUI)
 app.mount('#app')`,
+  theme: `// 1. 组件库默认样式（含默认主题 token）
+import 'zenless-ui/dist/index.css'
+// 2. Blog 主题 preset：必须在 index.css 之后加载
+import 'zenless-ui/theme-blog.css'
+// 3. 站点自有样式最后加载，可继续覆盖
+import './styles/site.css'`,
   globals: `app.use(ZenlessUI, {
   isBold: false,
   isItalic: true

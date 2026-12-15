@@ -1,43 +1,99 @@
-import { createVNode, render } from 'vue'
-import zenlessCtx from '../context'
+import { createVNode, getCurrentInstance, inject, render } from 'vue'
+import { zenlessContextKey } from '../constants'
 import ZMessage from './message.vue'
 
 ZMessage.install = function(app) {
   app.component(ZMessage.name, ZMessage)
 }
 
-const createMessage = (payload, type) => {
+const DEFAULT_DURATION = 3000
+const HIDE_FALLBACK_DURATION = 420
+const REMOVE_FALLBACK_DELAY = 1000
+
+const normalizePayload = (payload, type) => {
   let message = ''
-  let duration = 3000
+  let duration = DEFAULT_DURATION
   if (typeof payload === 'string') {
     message = payload
-  } else if (typeof payload === 'object') {
+  } else if (payload && typeof payload === 'object') {
     message = payload.message
-    !type && payload.type && (type = payload.type)
-    payload.duration && (duration = +payload.duration)
+    if (!type && payload.type) type = payload.type
+    if (payload.duration !== undefined && payload.duration !== null) duration = +payload.duration
   }
-  const vnode = createVNode(ZMessage, { message, type })
+  return { message, type, duration }
+}
+
+const createMessage = (payload, type, context) => {
+  if (typeof document === 'undefined' || !document.body) return
+
+  const { message, type: resolvedType, duration } = normalizePayload(payload, type)
+  const vnode = createVNode(ZMessage, {
+    message,
+    type: resolvedType,
+    isBold: !!(context && context.isBold)
+  })
   const container = document.createElement('div')
   render(vnode, container)
 
   const msgElm = container.firstElementChild
-  if (zenlessCtx.value.isBold) {
-    msgElm.className = `${msgElm.className} is-bold`
+  if (!msgElm) return
+
+  let hideTimer = null
+  let removeTimer = null
+  let removed = false
+
+  const cleanupTimers = () => {
+    if (hideTimer !== null) {
+      clearTimeout(hideTimer)
+      hideTimer = null
+    }
+    if (removeTimer !== null) {
+      clearTimeout(removeTimer)
+      removeTimer = null
+    }
   }
+  const remove = () => {
+    if (removed) return
+    removed = true
+    cleanupTimers()
+    if (msgElm.parentNode) msgElm.parentNode.removeChild(msgElm)
+    render(null, container)
+  }
+
   document.body.appendChild(msgElm)
 
-  let timer = setTimeout(() => {
-    msgElm.className = `${msgElm.className} hidden`
-    msgElm.getAnimations()[0].finished.finally(() => {
-      document.body.removeChild(msgElm)
-    })
-    clearTimeout(timer)
-    timer = null
+  hideTimer = setTimeout(() => {
+    hideTimer = null
+    if (removed) return
+    msgElm.classList.add('hidden')
+
+    let animations = []
+    if (typeof msgElm.getAnimations === 'function') {
+      try {
+        animations = msgElm.getAnimations() || []
+      } catch (err) {
+        animations = []
+      }
+    }
+    const animation = animations.length > 0 ? animations[0] : null
+    if (animation && animation.finished && typeof animation.finished.then === 'function') {
+      animation.finished.then(remove, remove)
+      removeTimer = setTimeout(remove, REMOVE_FALLBACK_DELAY)
+    } else {
+      removeTimer = setTimeout(remove, HIDE_FALLBACK_DURATION)
+    }
   }, duration)
 }
-createMessage.success = (message) => createMessage(message, 'success')
-createMessage.warning = (message) => createMessage(message, 'warning')
-createMessage.error = (message) => createMessage(message, 'error')
 
-export const useMessage = () => createMessage;
+export const useMessage = () => {
+  const instance = getCurrentInstance()
+  const context = instance ? inject(zenlessContextKey, null) : null
+  const message = (payload, type) => createMessage(payload, type, context)
+  message.success = (payload) => createMessage(payload, 'success', context)
+  message.warning = (payload) => createMessage(payload, 'warning', context)
+  message.error = (payload) => createMessage(payload, 'error', context)
+  return message
+}
+
+export { ZMessage }
 export default ZMessage

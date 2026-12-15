@@ -9,11 +9,11 @@
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
-      color: $--color-white;
-      background: $--color-black;
+      color: var(--z-color-text, #{$--color-white});
+      background: var(--z-color-black, #{$--color-black});
       font-size: 14px;
       padding: 0 24px;
-      border-radius: $--round-border-radius;
+      border-radius: var(--z-round-border-radius, #{$--round-border-radius});
       >.z-icon-caret-bottom {
         margin-right: -16px;
         font-size: 32px;
@@ -46,10 +46,10 @@
     }
     &--plain {
       >.z-collapse-item__header {
-        background: $--collapse-plain-header-background;
+        background: var(--z-color-surface-alt, #{$--collapse-plain-header-background});
       }
       .z-collapse-item__content {
-        color: $--collapse-plain-content-color;
+        color: var(--z-color-text-muted, #{$--collapse-plain-content-color});
       }
     }
     &--disabled {

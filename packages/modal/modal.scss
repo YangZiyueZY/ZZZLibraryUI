@@ -42,7 +42,7 @@
             bottom: 0;
             right: 0;
             opacity: 0;
-            background: $--color-white;
+            background: var(--z-color-white, #{$--color-white});
             pointer-events: none;
             animation: z_ani_modal_flash 0.07s linear;
           }
@@ -59,14 +59,14 @@
         border-left: 0;
         border-right: 0;
         border-radius: 0;
-        background: $--color-black;
+        background: var(--z-color-black, #{$--color-black});
         will-change: transform;
       }
       &__header {
         display: flex;
         justify-content: center;
         border-radius: 0;
-        background: $--color-black;
+        background: var(--z-color-black, #{$--color-black});
       }
       &__content {
         padding-top: 30px;
@@ -96,7 +96,7 @@
         border-width: 0 0 0 3px;
         outline: unset;
         box-shadow: unset;
-        background: #1c1c1c;
+        background: var(--z-color-surface, #1c1c1c);
         padding-bottom: 0;
         &::before {
           @include chessboard-background;
@@ -115,12 +115,12 @@
         background: rgba(0, 0, 0, 0.7);
       }
       &__header {
-        background: $--color-black;
+        background: var(--z-color-black, #{$--color-black});
         border-radius: 0;
       }
       &__footer {
         padding: 16px;
-        background: #000;
+        background: var(--z-color-black, #{$--color-black});
       }
     }
   }
@@ -132,11 +132,11 @@
     width: 450px;
     max-height: 60%;
     border-radius: 20px 0 20px 20px;
-    border: 3px solid $--color-black;
+    border: 3px solid var(--z-color-black, #{$--color-black});
     outline: 3px solid rgba(66, 66, 66, 0.66);
-    background: linear-gradient(170deg, #222, $--color-black 80%);
+    background: linear-gradient(170deg, var(--z-color-surface-alt, #222), var(--z-color-black, #{$--color-black}) 80%);
     padding-bottom: 16px;
-    box-shadow: 0 0 10px $--color-black;
+    box-shadow: 0 0 10px var(--z-color-black, #{$--color-black});
     display: flex;
     flex-direction: column;
     &::before {
@@ -154,7 +154,7 @@
   &__header {
     width: 100%;
     min-height: 60px;
-    background: linear-gradient(#1c1c1c, #080808);
+    background: linear-gradient(var(--z-color-surface, #1c1c1c), #080808);
     padding: 26px 30px 15px 30px;
     border-radius: 20px 0 0 0;
     overflow: hidden;
@@ -196,7 +196,7 @@
     padding: 15px 30px;
     border-radius: 0 0 20px 20px;
     font-size: 14px;
-    color: $--color-white;
+    color: var(--z-color-text, #{$--color-white});
     min-height: 100px;
   }
   &__footer {

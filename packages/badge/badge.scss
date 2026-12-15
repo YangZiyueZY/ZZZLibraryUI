@@ -12,44 +12,44 @@
     top: 0;
     right: 14px;
     transform: translateY(-30%) translateX(100%);
-    border: 2px solid $--color-black;
-    border-radius: $--round-border-radius;
+    border: 2px solid var(--z-color-black, #{$--color-black});
+    border-radius: var(--z-round-border-radius, #{$--round-border-radius});
     box-sizing: content-box;
-    color: $--color-black;
+    color: var(--z-color-black, #{$--color-black});
   }
   &--default>.z-badge__content {
-    background: $--color-danger;
+    background: var(--z-color-danger, #{$--color-danger});
   }
   &--primary>.z-badge__content {
-    color: $--color-white;
-    background: $--color-primary;
+    color: var(--z-color-white, #{$--color-white});
+    background: var(--z-color-primary, #{$--color-primary});
   }
   &--success>.z-badge__content {
-    background: $--color-success;
+    background: var(--z-color-success, #{$--color-success});
   }
   &--info>.z-badge__content {
-    background: $--color-info;
+    background: var(--z-color-info, #{$--color-info});
   }
   &--warning>.z-badge__content {
-    background: $--color-warning;
+    background: var(--z-color-warning, #{$--color-warning});
   }
   &--danger>.z-badge__content {
-    background: $--color-danger;
+    background: var(--z-color-danger, #{$--color-danger});
   }
   &--ether>.z-badge__content {
-    background: $--color-ether;
+    background: var(--z-color-ether, #{$--color-ether});
   }
   &--fire>.z-badge__content {
-    background: $--color-fire;
+    background: var(--z-color-fire, #{$--color-fire});
   }
   &--electric>.z-badge__content {
-    background: $--color-electric;
+    background: var(--z-color-electric, #{$--color-electric});
   }
   &--ice>.z-badge__content {
-    background: $--color-ice;
+    background: var(--z-color-ice, #{$--color-ice});
   }
   &--physical>.z-badge__content {
-    background: $--color-physical;
+    background: var(--z-color-physical, #{$--color-physical});
   }
   &--dot>.z-badge__content {
     width: 10px;

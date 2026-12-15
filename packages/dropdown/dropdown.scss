@@ -4,7 +4,7 @@
   align-items: center;
   cursor: pointer;
   user-select: none;
-  color: $--color-white;
+  color: var(--z-color-text, #{$--color-white});
   &.is-visible {
     .z-dropdown {
       &__content {
@@ -67,7 +67,7 @@
     transform-origin: top;
     opacity: 0;
     transform: translateY(100%) scaleY(0);
-    background: #323232;
+    background: var(--z-color-surface-strong, #323232);
     padding: 4px;
     border-radius: 24px;
     cursor: default;
@@ -86,24 +86,31 @@
   &-item {
     height: 40px;
     padding: 0 30px;
-    border-radius: $--round-border-radius;
+    border-radius: var(--z-round-border-radius, #{$--round-border-radius});
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
-    color: $--color-white;
+    color: var(--z-color-text, #{$--color-white});
     cursor: pointer;
     line-height: 1.35;
     &:not(:last-of-type) {
       margin-bottom: 4px;
     }
     &:not(.is-disabled):not(.selected):active {
-      color: #808080;
+      color: var(--z-color-text-muted, #808080);
+    }
+    // selected 状态（ZDropdownItem 的 selected prop / ZOption 既有用法）：
+    // 默认主题用 primary 蓝底 + 黑字，Blog 预设下 primary 为酸性黄，黑字同样清晰。
+    // 放在 .is-disabled 之前，禁用态仍优先覆盖选中态；不触碰 Blog 的 .is-active 覆盖。
+    &.selected {
+      background: var(--z-color-primary, #{$--color-primary});
+      color: var(--z-color-black, #{$--color-black});
     }
     &.is-disabled {
       cursor: not-allowed;
-      background: #222;
-      color: #5e5e5e;
+      background: var(--z-color-surface-alt, #222);
+      color: var(--z-color-text-disabled, #5e5e5e);
     }
   }
   &+.z-dropdown {

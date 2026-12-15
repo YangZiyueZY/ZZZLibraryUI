@@ -52,6 +52,7 @@ const radioGroup = inject(radioGroupContextKey, null)
 const props = defineProps({
   modelValue: [String, Number, Boolean],
   value: [String, Number],
+  label: [String, Number],
   disabled: Boolean,
   size: {
     type: String,

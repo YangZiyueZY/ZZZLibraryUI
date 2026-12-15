@@ -1,6 +1,6 @@
 @mixin progress-track-background($color) {
   background: $color;
-  background-image: linear-gradient(90deg, transparent, $--color-white),
+  background-image: linear-gradient(90deg, transparent, var(--z-color-white, #{$--color-white})),
                     linear-gradient(90deg, transparent, $color),
                     linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3));
 }
@@ -16,10 +16,10 @@
     width: 100px;
     height: 100px;
     border-radius: 100%;
-    border: 1px solid $--color-black;
+    border: 1px solid var(--z-color-black, #{$--color-black});
     box-sizing: border-box;
     position: relative;
-    color: #4664ff;
+    color: var(--z-progress-color, #4664ff);
     transform: rotateY(180deg);
   }
   &__content {
@@ -28,11 +28,11 @@
     top: 6px;
     right: 6px;
     bottom: 6px;
-    color: #262421;
-    background: #4664ff;
+    color: var(--z-progress-content-color, #262421);
+    background: var(--z-progress-color, #4664ff);
     border-radius: 100%;
     box-sizing: border-box;
-    border: 2px solid $--color-black;
+    border: 2px solid var(--z-color-black, #{$--color-black});
     display: flex;
     justify-content: center;
     align-items: center;
@@ -41,125 +41,136 @@
   &__rail {
     flex: 1;
     height: 10px;
-    background: #222;
-    border-radius: $--round-border-radius;
-    border: 1px solid $--color-black;
+    background: var(--z-progress-rail, #222);
+    border-radius: var(--z-round-border-radius, #{$--round-border-radius});
+    border: 1px solid var(--z-color-black, #{$--color-black});
   }
   &__track {
     width: 0;
     height: 100%;
-    border-radius: $--round-border-radius;
-    @include progress-track-background(#4664ff);
+    border-radius: var(--z-round-border-radius, #{$--round-border-radius});
+    @include progress-track-background(var(--z-progress-color, #4664ff));
     background-blend-mode: overlay;
   }
   &--primary {
     .z-progress__circle {
-      color: $--color-primary;
+      color: var(--z-color-primary, #{$--color-primary});
     }
     .z-progress__content {
-      background: $--color-primary;
+      background: var(--z-color-primary, #{$--color-primary});
     }
     .z-progress__track {
-      @include progress-track-background($--color-primary);
+      @include progress-track-background(var(--z-color-primary, #{$--color-primary}));
     }
   }
   &--success {
     .z-progress__circle {
-      color: $--color-success;
+      color: var(--z-color-success, #{$--color-success});
     }
     .z-progress__content {
-      background: $--color-success;
+      background: var(--z-color-success, #{$--color-success});
     }
     .z-progress__track {
-      @include progress-track-background($--color-success);
+      @include progress-track-background(var(--z-color-success, #{$--color-success}));
     }
   }
   &--danger {
     .z-progress__circle {
-      color: $--color-danger;
+      color: var(--z-color-danger, #{$--color-danger});
     }
     .z-progress__content {
-      background: $--color-danger;
+      background: var(--z-color-danger, #{$--color-danger});
     }
     .z-progress__track {
-      @include progress-track-background($--color-danger);
+      @include progress-track-background(var(--z-color-danger, #{$--color-danger}));
     }
   }
   &--warning {
     .z-progress__circle {
-      color: $--color-warning;
+      color: var(--z-color-warning, #{$--color-warning});
     }
     .z-progress__content {
-      background: $--color-warning;
+      background: var(--z-color-warning, #{$--color-warning});
     }
     .z-progress__track {
-      @include progress-track-background($--color-warning);
+      @include progress-track-background(var(--z-color-warning, #{$--color-warning}));
     }
   }
   &--info {
     .z-progress__circle {
-      color: $--color-info;
+      color: var(--z-color-info, #{$--color-info});
     }
     .z-progress__content {
-      background: $--color-info;
+      background: var(--z-color-info, #{$--color-info});
     }
     .z-progress__track {
-      @include progress-track-background($--color-info);
+      @include progress-track-background(var(--z-color-info, #{$--color-info}));
     }
   }
   &--ether {
     .z-progress__circle {
-      color: $--color-ether;
+      color: var(--z-color-ether, #{$--color-ether});
     }
     .z-progress__content {
-      background: $--color-ether;
+      background: var(--z-color-ether, #{$--color-ether});
     }
     .z-progress__track {
-      @include progress-track-background($--color-ether);
+      @include progress-track-background(var(--z-color-ether, #{$--color-ether}));
     }
   }
   &--fire {
     .z-progress__circle {
-      color: $--color-fire;
+      color: var(--z-color-fire, #{$--color-fire});
     }
     .z-progress__content {
-      background: $--color-fire;
+      background: var(--z-color-fire, #{$--color-fire});
     }
     .z-progress__track {
-      @include progress-track-background($--color-fire);
+      @include progress-track-background(var(--z-color-fire, #{$--color-fire}));
     }
   }
   &--electric {
     .z-progress__circle {
-      color: $--color-electric;
+      color: var(--z-color-electric, #{$--color-electric});
     }
     .z-progress__content {
-      background: $--color-electric;
+      background: var(--z-color-electric, #{$--color-electric});
     }
     .z-progress__track {
-      @include progress-track-background($--color-electric);
+      @include progress-track-background(var(--z-color-electric, #{$--color-electric}));
     }
   }
   &--ice {
     .z-progress__circle {
-      color: $--color-ice;
+      color: var(--z-color-ice, #{$--color-ice});
     }
     .z-progress__content {
-      background: $--color-ice;
+      background: var(--z-color-ice, #{$--color-ice});
     }
     .z-progress__track {
-      @include progress-track-background($--color-ice);
+      @include progress-track-background(var(--z-color-ice, #{$--color-ice}));
     }
   }
   &--physical {
     .z-progress__circle {
-      color: $--color-physical;
+      color: var(--z-color-physical, #{$--color-physical});
     }
     .z-progress__content {
-      background: $--color-physical;
+      background: var(--z-color-physical, #{$--color-physical});
     }
     .z-progress__track {
-      @include progress-track-background($--color-physical);
+      @include progress-track-background(var(--z-color-physical, #{$--color-physical}));
+    }
+  }
+  // gradient 变体：放在所有 color 变体之后，同权重下优先于 color 变体的填充色
+  // （ring 的 conic-gradient 由组件内联样式生成，同样取 --z-gradient-yellow → --z-gradient-green）。
+  &--gradient {
+    .z-progress__content {
+      background: linear-gradient(135deg, var(--z-gradient-yellow, #ffea00), var(--z-gradient-green, #91bc00));
+    }
+    .z-progress__track {
+      background: linear-gradient(90deg, var(--z-gradient-yellow, #ffea00), var(--z-gradient-green, #91bc00));
+      background-blend-mode: normal;
     }
   }
 }

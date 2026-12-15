@@ -3,12 +3,12 @@
   overflow: hidden;
   border-radius: 10px;
   font-size: 14px;
-  color: #ccc;
+  color: var(--z-color-text-soft, #ccc);
   &--border {
-    border: 2px solid #232323;
+    border: 2px solid var(--z-color-border-subtle, #232323);
     .z-table {
       &__cell:not(:last-of-type) {
-        border-right: 2px solid #232323;
+        border-right: 2px solid var(--z-color-border-subtle, #232323);
       }
     }
   }
@@ -16,17 +16,17 @@
     width: 100%;
   }
   &__row {
-    background: $--color-black;
+    background: var(--z-color-black, #{$--color-black});
     &:not(:last-of-type) {
       >.z-table__cell {
-        border-bottom: 2px solid #232323;
+        border-bottom: 2px solid var(--z-color-border-subtle, #232323);
       }
     } 
   }
   &__header {
-    background: #1c1c1c;
+    background: var(--z-color-surface, #1c1c1c);
     >.z-table__cell {
-      border-bottom: 2px solid #232323;
+      border-bottom: 2px solid var(--z-color-border-subtle, #232323);
     }
   }
   &__cell {

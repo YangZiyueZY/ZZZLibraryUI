@@ -55,7 +55,7 @@
     }
   }
   &.is-checked {
-    color: $--color-white;
+    color: var(--z-color-text, #{$--color-white});
   }
   &.is-disabled {
     color: $--radio-disabled-color;
@@ -71,28 +71,28 @@
     display: block;
     width: $--radio-input-size;
     height: $--radio-input-size;
-    outline: 1px solid $--color-black;
-    border: 3px solid $--color-success;
+    outline: 1px solid var(--z-color-black, #{$--color-black});
+    border: 3px solid var(--z-color-success, #{$--color-success});
     border-radius: 100%;
     margin-right: 10px;
     position: relative;
-    box-shadow: inset 0 0 0 1px $--color-black;
+    box-shadow: inset 0 0 0 1px var(--z-color-black, #{$--color-black});
     >[class*=z-icon-] {
       position: absolute;
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
       font-size: $--radio-icon-size;
-      color: $--color-success;
+      color: var(--z-color-success, #{$--color-success});
       font-weight: bold;
-      text-shadow: 0 0 1px $--color-black,
-                   0 0 1px $--color-black,
-                   0 0 1px $--color-black,
-                   0 0 1px $--color-black,
-                   0 0 1px $--color-black,
-                   0 0 1px $--color-black,
-                   0 0 1px $--color-black,
-                   0 2px 4px $--color-black;
+      text-shadow: 0 0 1px var(--z-color-black, #{$--color-black}),
+                   0 0 1px var(--z-color-black, #{$--color-black}),
+                   0 0 1px var(--z-color-black, #{$--color-black}),
+                   0 0 1px var(--z-color-black, #{$--color-black}),
+                   0 0 1px var(--z-color-black, #{$--color-black}),
+                   0 0 1px var(--z-color-black, #{$--color-black}),
+                   0 0 1px var(--z-color-black, #{$--color-black}),
+                   0 2px 4px var(--z-color-black, #{$--color-black});
     }
   }
   &__original {

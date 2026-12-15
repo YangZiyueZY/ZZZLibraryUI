@@ -3,10 +3,10 @@
   80% { opacity: 0.66; }
 }
 @keyframes z_ani_msg_flash {
-  from { background: $--color-white; }
+  from { background: var(--z-color-white, #{$--color-white}); }
 }
 @keyframes z_ani_msg_flash_reverse {
-  from { background: $--color-black; }
+  from { background: var(--z-color-black, #{$--color-black}); }
 }
 @keyframes z_ani_msg_size {
   from, 20% { max-width: 0; }
@@ -32,28 +32,28 @@
   transform: translateX(-50%);
   padding: 0 17px;
   z-index: 1000;
-  border-radius: $--round-border-radius;
-  background: $--color-black;
-  color: $--color-white;
+  border-radius: var(--z-round-border-radius, #{$--round-border-radius});
+  background: var(--z-color-black, #{$--color-black});
+  color: var(--z-color-text, #{$--color-white});
   box-sizing: border-box;
   overflow: hidden;
   font-size: 14px;
   line-height: 1.2;
   height: 34px;
   white-space: nowrap;
-  animation: z_ani_msg_flash $--animate-flash-duration $--animate-flash-bezier $--animate-flash-count alternate,
+  animation: z_ani_msg_flash var(--z-animate-flash-duration, #{$--animate-flash-duration}) var(--z-animate-flash-bezier, #{$--animate-flash-bezier}) var(--z-animate-flash-count, #{$--animate-flash-count}) alternate,
              z_ani_msg_size 0.63s linear;
   &--success {
-    color: mix($--color-white, $--color-success);
-    background: mix($--color-black, $--color-success);
+    color: var(--z-message-success-color, #80e686);
+    background: var(--z-message-success-background, #006607);
   }
   &--error {
-    color: mix($--color-white, $--color-danger);
-    background: mix($--color-black, $--color-danger);
+    color: var(--z-message-error-color, #e08e80);
+    background: var(--z-message-error-background, #600e00);
   }
   &--warning {
-    color: mix($--color-white, $--color-warning);
-    background: mix($--color-black, $--color-warning);
+    color: var(--z-message-warning-color, #ffe180);
+    background: var(--z-message-warning-background, #806200);
   }
   &__content {
     overflow: hidden;
@@ -62,11 +62,11 @@
     animation: z_ani_msg_opacity 0.42s linear;
   }
   &.hidden {
-    background: $--color-white;
+    background: var(--z-color-white, #{$--color-white});
     max-width: 0;
     opacity: 0;
     animation: z_ani_msg_hidden 0.42s linear,
-               z_ani_msg_flash_reverse $--animate-flash-duration $--animate-flash-bezier $--animate-flash-count alternate,
+               z_ani_msg_flash_reverse var(--z-animate-flash-duration, #{$--animate-flash-duration}) var(--z-animate-flash-bezier, #{$--animate-flash-bezier}) var(--z-animate-flash-count, #{$--animate-flash-count}) alternate,
                z_ani_msg_size_reverse 0.42s linear;
     .z-message__content {
       opacity: 0;

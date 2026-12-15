@@ -1,32 +1,41 @@
 .z-icon {
+  // 内置 SVG 回退：尺寸跟随 font-size（1em），颜色跟随 currentColor（含 z-icon--<color> / 内联 color）。
+  &--svg {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
   &--primary {
-    color: $--color-primary;
+    color: var(--z-color-primary, #{$--color-primary});
   }
   &--success {
-    color: $--color-success;
+    color: var(--z-color-success, #{$--color-success});
   }
   &--danger {
-    color: $--color-danger;
+    color: var(--z-color-danger, #{$--color-danger});
   }
   &--warning {
-    color: $--color-warning;
+    color: var(--z-color-warning, #{$--color-warning});
   }
   &--info {
-    color: $--color-info;
+    color: var(--z-color-info, #{$--color-info});
   }
   &--ether {
-    color: $--color-ether;
+    color: var(--z-color-ether, #{$--color-ether});
   }
   &--fire {
-    color: $--color-fire;
+    color: var(--z-color-fire, #{$--color-fire});
   }
   &--electric {
-    color: $--color-electric;
+    color: var(--z-color-electric, #{$--color-electric});
   }
   &--ice {
-    color: $--color-ice;
+    color: var(--z-color-ice, #{$--color-ice});
   }
   &--physical {
-    color: $--color-physical;
+    color: var(--z-color-physical, #{$--color-physical});
   }
 }

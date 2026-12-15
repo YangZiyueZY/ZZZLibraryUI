@@ -29,6 +29,7 @@ const HIDDEN_STYLE = `
 
 export default (target) => {
   if (!target) return
+  if (typeof window === 'undefined' || typeof document === 'undefined' || !document.body) return
   const style = window.getComputedStyle(target)
   const context = CONTEXT_STYLE.map((name) => `${name}:${style.getPropertyValue(name)}`).join(';')
   const textarea = document.createElement('div')

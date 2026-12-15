@@ -1,7 +1,7 @@
 .z-menu {
   display: flex;
   font-size: $--menu-font-size;
-  color: $--color-white;
+  color: var(--z-color-text, #{$--color-white});
   &--vertical {
     flex-direction: column;
     min-width: 200px;
@@ -21,7 +21,7 @@
       border-radius: inherit;
       outline: $--menu-item-border-width solid $--menu-vertical-border-color;
       border-style: solid;
-      border-color: $--color-black;
+      border-color: var(--z-color-black, #{$--color-black});
       border-top-width: calc($--menu-vertical-affix-height + 2 * $--menu-vertical-padding-y);
       border-right-width: $--menu-vertical-padding-x;
       border-bottom-width: calc($--menu-vertical-affix-height + 2 * $--menu-vertical-padding-y);
@@ -33,17 +33,17 @@
     flex: 1;
     margin: $--menu-vertical-padding-y 0;
     border-radius: 10px;
-    outline: $--menu-vertical-padding-x solid $--color-black;
+    outline: $--menu-vertical-padding-x solid var(--z-color-black, #{$--color-black});
   }
   &__content {
     padding: 20px $--menu-vertical-padding-y;
     .z-menu__item {
       &:not(.is-active):active {
-        color: $--menu-item-active-color;
+        color: var(--z-color-text-muted, #{$--menu-item-active-color});
       }
       &.is-active {
-        color: $--color-black;
-        animation: z_ani_background $--animate-color-duration $--animate-color-bezier infinite alternate;
+        color: var(--z-color-black, #{$--color-black});
+        animation: z_ani_background var(--z-animate-color-duration, #{$--animate-color-duration}) var(--z-animate-color-bezier, #{$--animate-color-bezier}) infinite alternate;
       }
     }
   }
@@ -51,8 +51,8 @@
   &__suffix {
     margin: 0 2px;
     height: $--menu-vertical-affix-height;
-    border-radius: $--round-border-radius;
-    background: $--menu-vertical-affix-background;
+    border-radius: var(--z-round-border-radius, #{$--round-border-radius});
+    background: var(--z-color-surface-strong, #{$--menu-vertical-affix-background});
     font-size: 30px;
     display: flex;
     justify-content: center;
@@ -61,7 +61,7 @@
     position: relative;
     z-index: 1;
     >[class*=z-icon-] {
-      color: $--color-black;
+      color: var(--z-color-black, #{$--color-black});
       text-shadow: -1px 0 $--menu-vertical-affix-shadow;
       transform: scaleX(1.8);
     }
@@ -81,11 +81,11 @@
         background: transparent;
       }
       &:not(.is-active):active {
-        color: $--menu-item-active-color;
+        color: var(--z-color-text-muted, #{$--menu-item-active-color});
       }
       &.is-active {
         color: $--menu-sub-color;
-        animation: z_ani_border_color $--animate-color-duration $--animate-color-bezier infinite alternate;
+        animation: z_ani_border_color var(--z-animate-color-duration, #{$--animate-color-duration}) var(--z-animate-color-bezier, #{$--animate-color-bezier}) infinite alternate;
       }
     }
   }
@@ -107,7 +107,7 @@
       transform: translateY(100%);
       width: 100%;
       height: $--menu-item-border-width;
-      border-radius: $--round-border-radius;
+      border-radius: var(--z-round-border-radius, #{$--round-border-radius});
       background: $--menu-item-border-color;
     }
     :deep([class*=z-icon-]+*),

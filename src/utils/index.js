@@ -1,5 +1,8 @@
+let lastGeneratedId = 0
+
 export const generateId = () => {
-  return Math.floor(Math.random() * 10000)
+  lastGeneratedId += 1
+  return lastGeneratedId
 }
 
 export const isValidValue = (value) => {

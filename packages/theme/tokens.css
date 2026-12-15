@@ -1,0 +1,93 @@
+/* =========================================================
+ * ZZZLibraryUI 默认主题 token（对应上游 zenless-ui 1.0.7）
+ *
+ * 这里的默认值全部等于上游 1.0.7 构建产物中的实际生效值。
+ * 不加载任何 preset 时，组件样式中的 var(--z-*) 会回落到这些值，
+ * 视觉与上游 1.0.7 保持一致。
+ *
+ * 覆盖主题：在其后加载的样式里重新声明 :root 下的同名 --z-* 变量，
+ * 例如 packages/theme/preset-blog.css（构建后为 dist/theme-blog.css）。
+ * 同权重 :root 由后声明者生效，因此 preset 必须在 dist/index.css 之后加载。
+ *
+ * 本文件必须保持为全局样式，不要放进 scoped SFC。
+ * ========================================================= */
+:root {
+  /* 基础语义色：对应 theme/var.scss 的 $--color-* */
+  --z-color-black: #000;
+  --z-color-white: #fff;
+  --z-color-primary: #008bff;
+  --z-color-success: #00cc0d;
+  --z-color-danger: #c01c00;
+  --z-color-warning: #ffc300;
+  --z-color-info: #ccc;
+  --z-color-ether: #fe427e;
+  --z-color-fire: #ff5522;
+  --z-color-electric: #2eb6ff;
+  --z-color-ice: #98eff0;
+  --z-color-physical: #f0d12a;
+
+  /* 高亮渐变端点：$--gradient-yellow / $--gradient-green */
+  --z-gradient-yellow: #ffea00;
+  --z-gradient-green: #91bc00;
+
+  /* 中性 UI 色：上游组件里硬编码或散落在 var.scss 中的描边/表面/文字 */
+  --z-color-border: #333;             /* $--button-border-color */
+  --z-color-border-soft: #222;        /* $--tag-border-color / $--badge-border-color */
+  --z-color-border-subtle: #232323;   /* table 分隔线 */
+  --z-color-border-strong: #323232;   /* $--input-border 的 3px 描边 */
+  --z-color-surface: #1c1c1c;          /* tag/input/表头/抽屉等表面 */
+  --z-color-surface-strong: #323232;   /* 下拉面板/开关底/菜单装饰 */
+  --z-color-surface-alt: #222;         /* 卡片底/折叠 plain 头/下拉禁用项 */
+  --z-color-text: #fff;                /* 深色表面上的正文（原 $--color-white 文本用法） */
+  --z-color-text-muted: #808080;       /* 次级/禁用文字（原 #808080） */
+  --z-color-text-soft: #ccc;           /* 表格文字（原 #ccc） */
+  --z-color-text-disabled: #5e5e5e;    /* 下拉禁用项文字（原 #5e5e5e） */
+
+  /* 圆角与动效 */
+  --z-round-border-radius: 9999px;
+  --z-animate-color-duration: 1s;
+  --z-animate-color-bezier: ease-in-out;
+  --z-animate-size-duration: 0.33s;
+  --z-animate-size-bezier: cubic-bezier(1, 0, 0.5, 1);
+  --z-animate-flash-duration: 0.07s;
+  --z-animate-flash-bezier: linear;
+  --z-animate-flash-count: 3;
+
+  /* 焦点环：上游组件未内置 focus 样式，仅提供 token 给站点/消费者在 :focus-visible 上使用 */
+  --z-focus-ring-color: #008bff;
+  --z-focus-ring-width: 2px;
+  --z-focus-ring-offset: 3px;
+
+  /* 斜切角：tabs 激活高亮与 z_ani_skew_size 共用 */
+  --z-skew-angle: -20deg;
+
+  /* 进度条默认色（原 progress.scss 的 #4664ff / #222 / #262421） */
+  --z-progress-color: #4664ff;
+  --z-progress-rail: #222;
+  --z-progress-content-color: #262421;
+
+  /* 图案 mixin（chessboard / grid / linear） */
+  --z-pattern-color: rgba(255, 255, 255, 0.06);
+  --z-pattern-color-strong: rgba(255, 255, 255, 0.07);
+  --z-pattern-color-inverse: rgba(0, 0, 0, 0.2);
+  --z-pattern-grid-angle: 65deg;
+  --z-pattern-stripe-angle: 40deg;
+
+  /* 组件局部色值（均取自上游硬编码值） */
+  --z-card-image-background: #4b4b4b;
+  --z-pagination-background: #303030;
+  --z-slider-rail: #383838;
+  --z-slider-track: #737373;
+  --z-tooltip-background: rgba(0, 0, 0, 0.6);
+  --z-form-label-color: #8e8e8e;
+  --z-form-required-color: #f56c6c;
+
+  /* message 语义色：上游为 Sass mix($--color-white/$--color-black, 语义色, 50%)，
+     这里固化为编译后的等效色值，避免在 SCSS 里继续使用 Sass 颜色函数 */
+  --z-message-success-color: #80e686;
+  --z-message-success-background: #006607;
+  --z-message-error-color: #e08e80;
+  --z-message-error-background: #600e00;
+  --z-message-warning-color: #ffe180;
+  --z-message-warning-background: #806200;
+}

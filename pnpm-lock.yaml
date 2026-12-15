@@ -7,26 +7,25 @@ settings:
 importers:
 
   .:
-    dependencies:
-      throttle-debounce:
-        specifier: ^5.0.2
-        version: 5.0.2
     devDependencies:
       '@vitejs/plugin-vue':
         specifier: ^5.1.2
-        version: 5.1.2(vite@5.4.0(sass@1.77.8))(vue@3.4.37)
+        version: 5.1.2(vite@5.4.0(sass@1.77.8))(vue@3.4.37(typescript@5.9.3))
       sass:
         specifier: ^1.77.8
         version: 1.77.8
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
       vite:
         specifier: ^5.4.0
         version: 5.4.0(sass@1.77.8)
       vue:
         specifier: ^3.4.35
-        version: 3.4.37
+        version: 3.4.37(typescript@5.9.3)
       vue-router:
         specifier: ^4.4.3
-        version: 4.4.3(vue@3.4.37)
+        version: 4.4.3(vue@3.4.37(typescript@5.9.3))
 
 packages:
 
@@ -414,10 +413,6 @@ packages:
     resolution: {integrity: sha512-itJW8lvSA0TXEphiRoawsCksnlf8SyvmFzIhltqAHluXd88pkCd+cXJVHTDwdCr0IzwptSm035IHQktUu1QUMg==}
     engines: {node: '>=0.10.0'}
 
-  throttle-debounce@5.0.2:
-    resolution: {integrity: sha512-B71/4oyj61iNH0KeCamLuE2rmKuTO5byTOSVwECM5FA7TiAiAW+UqTKZ9ERueC4qvgSttUhdmq1mXC3kJqGX7A==}
-    engines: {node: '>=12.22'}
-
   to-fast-properties@2.0.0:
     resolution: {integrity: sha512-/OaKK0xYrs3DmxRYqL/yDc+FxFUVYhDlXMhRmv3z915w2HF1tnN1omB354j8VUGO/hbRzyD6Y3sA7v7GS/ceog==}
     engines: {node: '>=4'}
@@ -425,6 +420,11 @@ packages:
   to-regex-range@5.0.1:
     resolution: {integrity: sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ==}
     engines: {node: '>=8.0'}
+
+  typescript@5.9.3:
+    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
 
   vite@5.4.0:
     resolution: {integrity: sha512-5xokfMX0PIiwCMCMb9ZJcMyh5wbBun0zUzKib+L65vAZ8GY9ePZMXxFrHbr/Kyll2+LSCY7xtERPpxkBDKngwg==}
@@ -607,10 +607,10 @@ snapshots:
 
   '@types/estree@1.0.5': {}
 
-  '@vitejs/plugin-vue@5.1.2(vite@5.4.0(sass@1.77.8))(vue@3.4.37)':
+  '@vitejs/plugin-vue@5.1.2(vite@5.4.0(sass@1.77.8))(vue@3.4.37(typescript@5.9.3))':
     dependencies:
       vite: 5.4.0(sass@1.77.8)
-      vue: 3.4.37
+      vue: 3.4.37(typescript@5.9.3)
 
   '@vue/compiler-core@3.4.37':
     dependencies:
@@ -660,11 +660,11 @@ snapshots:
       '@vue/shared': 3.4.37
       csstype: 3.1.3
 
-  '@vue/server-renderer@3.4.37(vue@3.4.37)':
+  '@vue/server-renderer@3.4.37(vue@3.4.37(typescript@5.9.3))':
     dependencies:
       '@vue/compiler-ssr': 3.4.37
       '@vue/shared': 3.4.37
-      vue: 3.4.37
+      vue: 3.4.37(typescript@5.9.3)
 
   '@vue/shared@3.4.37': {}
 
@@ -800,13 +800,13 @@ snapshots:
 
   source-map-js@1.2.0: {}
 
-  throttle-debounce@5.0.2: {}
-
   to-fast-properties@2.0.0: {}
 
   to-regex-range@5.0.1:
     dependencies:
       is-number: 7.0.0
+
+  typescript@5.9.3: {}
 
   vite@5.4.0(sass@1.77.8):
     dependencies:
@@ -817,15 +817,17 @@ snapshots:
       fsevents: 2.3.3
       sass: 1.77.8
 
-  vue-router@4.4.3(vue@3.4.37):
+  vue-router@4.4.3(vue@3.4.37(typescript@5.9.3)):
     dependencies:
       '@vue/devtools-api': 6.6.3
-      vue: 3.4.37
+      vue: 3.4.37(typescript@5.9.3)
 
-  vue@3.4.37:
+  vue@3.4.37(typescript@5.9.3):
     dependencies:
       '@vue/compiler-dom': 3.4.37
       '@vue/compiler-sfc': 3.4.37
       '@vue/runtime-dom': 3.4.37
-      '@vue/server-renderer': 3.4.37(vue@3.4.37)
+      '@vue/server-renderer': 3.4.37(vue@3.4.37(typescript@5.9.3))
       '@vue/shared': 3.4.37
+    optionalDependencies:
+      typescript: 5.9.3

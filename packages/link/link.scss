@@ -8,41 +8,48 @@
   cursor: pointer;
   user-select: none;
   padding: 0;
-  color: $--color-white;
+  color: var(--z-color-text, #{$--color-white});
   font-size: $--link-font-size;
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 5px;
+  }
   &--highlight,
   &:active {
-    animation: z_ani_color $--animate-color-duration $--animate-color-bezier infinite alternate;
+    animation: z_ani_color var(--z-animate-color-duration, #{$--animate-color-duration}) var(--z-animate-color-bezier, #{$--animate-color-bezier}) infinite alternate;
   }
   &--primary {
-    color: $--color-primary;
+    color: var(--z-color-primary, #{$--color-primary});
   }
   &--success {
-    color: $--color-success;
+    color: var(--z-color-success, #{$--color-success});
   }
   &--danger {
-    color: $--color-danger;
+    color: var(--z-color-danger, #{$--color-danger});
   }
   &--warning {
-    color: $--color-warning;
+    color: var(--z-color-warning, #{$--color-warning});
   }
   &--info {
-    color: $--color-info;
+    color: var(--z-color-info, #{$--color-info});
   }
   &--ether {
-    color: $--color-ether;
+    color: var(--z-color-ether, #{$--color-ether});
   }
   &--fire {
-    color: $--color-fire;
+    color: var(--z-color-fire, #{$--color-fire});
   }
   &--electric {
-    color: $--color-electric;
+    color: var(--z-color-electric, #{$--color-electric});
   }
   &--ice {
-    color: $--color-ice;
+    color: var(--z-color-ice, #{$--color-ice});
   }
   &--physical {
-    color: $--color-physical;
+    color: var(--z-color-physical, #{$--color-physical});
   }
   &--underline {
     &:active::after,

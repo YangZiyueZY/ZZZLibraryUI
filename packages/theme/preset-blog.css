@@ -1,0 +1,84 @@
+/* =========================================================
+ * ZZZLibraryUI Blog 主题（ZZZBlog）
+ *
+ * 纯 :root 下的 --z-* token 覆盖，不包含布局/卡片切角等站点个性化样式。
+ * 加载顺序：必须在组件库默认样式（dist/index.css）之后加载；
+ * 两者都是 :root，同权重时后声明者生效。
+ *
+ * 映射来源：
+ *  - Blog/src/styles/main.less: --color-flicker-from #F1D801、
+ *    --color-flicker-to #6bbd00、--inclination-degree -28deg、body 黑底 #000
+ *  - Blog/src/styles/tools.less: --tool-yellow #f1d801、--tool-yellow-hi #ffe94a、
+ *    --tool-green #6bbd00、--tool-ink #cfcac2、--tool-muted #9a9a9a、--tool-line #272727、
+ *    卡片底 #0b0b0b、高亮动画 gradient-color 1.48s / scale-bg 0.68s、
+ *    :focus-visible 光环 #6bbd00 2px offset 3px
+ *  - Blog/src/styles/article.less: 正文 #d8d5cf
+ *  - Blog/src/styles/pixiv.less、cos-favorites.less: 表面 #0b0b0b / #101010、描边 #333
+ *  - Blog/src/styles/tools.less: .tool-tag 小圆角 .35rem（chip，属组件布局，不在此覆盖）；
+ *    胶囊圆角沿用 9999px 默认值
+ * ========================================================= */
+:root {
+  /* 语义色：primary / physical → 酸性黄 #f1d801；success → 信号绿 #6bbd00；
+     warning → hover 高亮黄 #ffe94a；高亮渐变端点与站点 --color-flicker-* 对齐 */
+  --z-color-primary: #f1d801;
+  --z-color-physical: #f1d801;
+  --z-color-success: #6bbd00;
+  --z-color-warning: #ffe94a;
+  --z-gradient-yellow: #f1d801;
+  --z-gradient-green: #6bbd00;
+
+  /* 描边：Blog 统一 #333（默认 --z-color-border 已是 #333，显式写出便于对照） */
+  --z-color-border: #333;
+  --z-color-border-soft: #333;
+  --z-color-border-subtle: #333;
+  --z-color-border-strong: #333;
+
+  /* 表面：面板用 #0b0b0b，内层/次级用 #101010 */
+  --z-color-surface: #0b0b0b;
+  --z-color-surface-strong: #101010;
+  --z-color-surface-alt: #101010;
+
+  /* 文字：正文 #d8d5cf，次级 #cfcac2 / #9a9a9a，禁用 #6f6b66（mobile-header.less 弱化箭头色） */
+  --z-color-text: #d8d5cf;
+  --z-color-text-soft: #cfcac2;
+  --z-color-text-muted: #9a9a9a;
+  --z-color-text-disabled: #6f6b66;
+
+  /* 焦点环：#6bbd00 / 2px / offset 3px（tools.less :focus-visible） */
+  --z-focus-ring-color: #6bbd00;
+  --z-focus-ring-width: 2px;
+  --z-focus-ring-offset: 3px;
+
+  /* 斜切角：Blog 统一 -28deg（main.less --inclination-degree） */
+  --z-skew-angle: -28deg;
+
+  /* 高亮动画时长：tools.less gradient-color 1.48s / scale-bg 0.68s */
+  --z-animate-color-duration: 1.48s;
+  --z-animate-size-duration: 0.68s;
+
+  /* 进度条：酸性黄进度 / 深色轨道 */
+  --z-progress-color: #f1d801;
+  --z-progress-rail: #101010;
+
+  /* 卡片图片占位与分页底色：改用 Blog 深色表面 #101010 */
+  --z-card-image-background: #101010;
+  --z-pagination-background: #101010;
+
+  /* 滑块：轨道用 --tool-line #272727，已填充段用信号绿 #6bbd00 */
+  --z-slider-rail: #272727;
+  --z-slider-track: #6bbd00;
+
+  /* tooltip 底色：不透明深色表面 #101010 */
+  --z-tooltip-background: #101010;
+
+  /* 表单：标签用次级文字 #9a9a9a，必填星号用高亮黄 #ffe94a */
+  --z-form-label-color: #9a9a9a;
+  --z-form-required-color: #ffe94a;
+
+  /* message 语义色：与 success #6bbd00 / warning #ffe94a 的 mix 50% 结果对应
+     （与 tokens.css 默认值同算法：Sass mix(white/black, 语义色)，danger 未改故不覆盖） */
+  --z-message-success-color: #b5de80;
+  --z-message-success-background: #365f00;
+  --z-message-warning-color: #fff4a5;
+  --z-message-warning-background: #807525;
+}
