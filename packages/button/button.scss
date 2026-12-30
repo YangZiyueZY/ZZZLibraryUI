@@ -131,6 +131,7 @@
     }
   }
   &--physical {
+    color: var(--z-color-black, #{$--color-black});
     background: var(--z-color-physical, #{$--color-physical});
     @include chessboard-background;
     &::after {

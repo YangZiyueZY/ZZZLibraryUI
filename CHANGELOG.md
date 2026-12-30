@@ -2,6 +2,12 @@
 
 本文件记录 ZZZLibraryUI（`zenless-ui` 的 ZZZBlog 本地维护分支）的版本变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号沿用 `1.0.8-zzz.N`。
 
+## [1.0.8-zzz.2] - 2026-12-30
+
+### Fixed
+
+- `ZButton`：`type="physical"`（`.z-button--physical`）显式设置文字颜色 `color: var(--z-color-black, #{$--color-black})`，修复在覆盖 `--z-color-text` 为浅色的主题 preset（如 Blog `preset-blog.css` 的 `#d8d5cf`）下黄底浅字对比度不足（约 1.3:1）的问题。
+
 ## [1.0.8-zzz.1] - 2026-12-15
 
 上游基线：`zenless-ui@1.0.7`（commit `4066875`，2025-07-16，MIT）。本版本是 ZZZBlog 本地维护分支的首个版本，不发布到 npm。
